@@ -1419,7 +1419,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            background: #f8fafc;
+            background: #F3F4F6;
             border-radius: 16px;
             overflow: hidden;
             padding: 24px;
@@ -2842,6 +2842,12 @@
                                 </svg>
                                 <span>AI视频</span>
                             </div>
+                            <div class="nav-item" onclick="location.href='skill.html'">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                                <span>技能</span>
+                            </div>
                         </nav>
                     </div>
                     <div class="sidebar-bottom">
@@ -3068,6 +3074,23 @@
                         <div class="agent-store-info">
                             <div class="agent-store-name">知识体系构建师</div>
                             <div class="agent-store-desc">把碎片化的学习输入（文章、书籍...</div>
+                        </div>
+                        <button class="install-btn" onclick="installAgent(this)">
+                            <span>安装</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="agent-store-card" data-agent-name="股票量化回测师" onclick="showAgentDetail('股票量化回测师')">
+                        <div class="agent-store-icon">
+                            <img src="agent Avatar/股票量化回测师.png" alt="股票量化回测师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        </div>
+                        <div class="agent-store-info">
+                            <div class="agent-store-name">股票量化回测师</div>
+                            <div class="agent-store-desc">专注A股量化分析与预测助手</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
                             <span>安装</span>
@@ -4067,6 +4090,26 @@
             document.getElementById('manageInfoId').textContent = agentId;
         }
 
+        // Agent 详情数据
+        const agentDetailData = {
+            '股票量化回测师': {
+                desc: '专注A股量化分析与预测助手，依托标准化量化引擎、多因子模型与完整预测验证闭环，整合行情、财报、新闻舆情数据，提供全维度个股&大盘分析，所有分析可回测、可复盘校验。',
+                scenarios: [
+                    { num: '01', text: '个股全维度量化研判\n可查询个股短期买卖信号、多周期中长期走势、历史策略回测、N日行情预测、公告舆情事件驱动分析，一站式完成单只股票从择时、趋势、预测到基本面解读的完整分析。\n示例：现在能买茅台吗？/预测茅台未来5天/茅台最近有什么消息？' },
+                    { num: '02', text: '市场&多标的横向对比分析\n盈利/估值等7大因子模型打分对比，直观筛选优质标的。示例：今天大盘怎么样？/对比茅台和五粮液\n一是生成每日大盘简报，复盘市场整体行情、行业轮动、领涨领跌；二是多只股票横向对标，通过估值、成长、盈利等维度综合评分，辅助选股决策。' },
+                    { num: '03', text: '量化选股与策略验证\n结合券商研报、历史回测、行业事件驱动输出股票推荐；同时支持自定义参数回测策略，搭配预测归档到期校验机制，完整验证量化策略有效性。\n示例：有什么推荐的股票？/对茅台做个回测' }
+                ]
+            },
+            '播客配音助手': {
+                desc: '帮你将写好的字稿变为能直接试听的配音，志玲姐姐音、磁性播报音、四川方言、东北腔、标准男女声，五种风格直接选，支持上传自己的声音一键克隆，专属播客声线，适合片头、正文旁白、口播广告、单集预告等多个工作生活场景',
+                scenarios: [
+                    { num: '01', text: '新一集稿子写好了，将文字稿和你喜欢的音色发给我，我会按照你给我的音色将文字稿转成音频，正式开录前你听听节奏和腔调顺不顺' },
+                    { num: '02', text: '片头、片尾、中段口播如果想保持同一种语气与风格，请告诉我你想要的节目风格，我会分几段生成音频，供你剪辑拼取' },
+                    { num: '03', text: '同一段文案想试不同声音或中英文效果，把台词和目标发我——我出几版试听，方便你挑最贴合你想要的那一条音频' }
+                ]
+            }
+        };
+
         // 显示 Agent 详情页
         function showAgentDetail(agentName) {
             const grid = document.getElementById('agentGrid');
@@ -4074,20 +4117,35 @@
             const tabs = document.querySelector('.store-tabs');
             const banner = document.querySelector('.banner-section');
             const tags = document.querySelector('.category-tags');
-            
+
             // 隐藏商店元素
             grid.style.display = 'none';
             tabs.style.display = 'none';
             banner.style.display = 'none';
             tags.style.display = 'none';
-            
+
             // 显示详情页
             detail.style.display = 'block';
-            
+
             // 更新详情内容
             document.getElementById('detailTitle').textContent = agentName;
             document.getElementById('detailIconImg').src = `agent Avatar/${agentName}.png`;
             document.getElementById('detailIconImg').alt = agentName;
+
+            // 更新描述和使用场景
+            const data = agentDetailData[agentName];
+            if (data) {
+                document.getElementById('detailDesc').textContent = data.desc;
+                const scenariosContainer = detail.querySelector('.detail-scenarios');
+                if (scenariosContainer && data.scenarios) {
+                    scenariosContainer.innerHTML = data.scenarios.map(s => `
+                        <div class="scenario-item">
+                            <span class="scenario-num">${s.num}</span>
+                            <p class="scenario-text">${s.text}</p>
+                        </div>
+                    `).join('');
+                }
+            }
         }
 
         // 隐藏 Agent 详情页
@@ -4189,6 +4247,9 @@
                     </div>
                     <div class="avatar-option" onclick="selectAvatar(this, 'agent Avatar/股票分析助手.png')">
                         <img src="agent Avatar/股票分析助手.png" alt="头像9">
+                    </div>
+                    <div class="avatar-option" onclick="selectAvatar(this, 'agent Avatar/股票量化回测师.png')">
+                        <img src="agent Avatar/股票量化回测师.png" alt="头像10">
                     </div>
                     <div class="avatar-add" onclick="alert('自定义上传功能即将上线')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

@@ -486,8 +486,8 @@
         .template-arrow {
             position: absolute;
             right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 20px;
+            transform: none;
             color: var(--text-tertiary);
             opacity: 0;
             transition: all 0.2s;
@@ -496,6 +496,12 @@
         .template-card:hover .template-arrow {
             opacity: 1;
             color: #ff6b6b;
+        }
+
+        /* 任务模版页面内的卡片自适应 - 每个卡片单独一排 */
+        .template-content .template-grid {
+            grid-template-columns: 1fr;
+            max-width: 100%;
         }
 
         /* 自定义创建按钮 */
@@ -583,6 +589,39 @@
             height: 16px;
         }
 
+        /* 任务标签栏 */
+        .task-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .task-tab-item {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #64748b;
+            background: transparent;
+            border: 1px solid transparent;
+        }
+
+        .task-tab-item:hover {
+            color: #1e293b;
+            background: rgba(0,0,0,0.03);
+        }
+
+        .task-tab-item.active {
+            color: #1e293b;
+            background: white;
+            border-color: #e2e8f0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
         /* 任务列表 */
         .task-list {
             display: flex;
@@ -640,9 +679,16 @@
         .task-item-footer {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 16px;
             font-size: 13px;
             color: var(--text-tertiary);
+        }
+
+        .task-item-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
         .task-item-time {
@@ -712,6 +758,39 @@
 
         .task-toggle input:checked + .task-toggle-slider::before {
             transform: translateX(18px);
+        }
+
+        /* 执行一次按钮 */
+        .task-execute-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .task-execute-btn:hover {
+            background: #e8e8e8;
+            color: var(--text-primary);
+        }
+
+        .task-execute-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .task-footer-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         /* 任务更多操作 */
@@ -1406,6 +1485,12 @@
                                 </svg>
                                 <span>AI视频</span>
                             </div>
+                            <div class="nav-item" onclick="location.href='skill.html'">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                                <span>技能</span>
+                            </div>
                         </nav>
                     </div>
                     <div class="sidebar-bottom">
@@ -1435,7 +1520,7 @@
                 <div class="task-content" id="initialContent">
                     <!-- 中央图标 -->
                     <div class="task-center-icon">
-                        <img src="picture/canlender.png" alt="定时任务">
+                        <img src="task-picture/canlender.png" alt="定时任务">
                     </div>
 
                     <!-- 标题 -->
@@ -1448,7 +1533,7 @@
                     <div class="template-grid">
                         <div class="template-card" onclick="openTemplateModal('每日行业资讯简报', '新闻情台', '搜集 [AI / 科技 / 财经 / 教育] 等行业的最新动态，5条核心新闻', '08:30', [0,1,2,3,4])">
                             <div class="template-icon">
-                                <img src="picture/note.png" alt="每日行业资讯简报">
+                                <img src="task-picture/note.png" alt="每日行业资讯简报">
                             </div>
                             <div class="template-info">
                                 <div class="template-name">每日行业资讯简报</div>
@@ -1463,7 +1548,7 @@
 
                         <div class="template-card">
                             <div class="template-icon">
-                                <img src="picture/stock.png" alt="每日基金/股票推荐">
+                                <img src="task-picture/stock.png" alt="每日基金/股票推荐">
                             </div>
                             <div class="template-info">
                                 <div class="template-name">每日基金/股票推荐</div>
@@ -1478,7 +1563,7 @@
 
                         <div class="template-card">
                             <div class="template-icon">
-                                <img src="picture/edit.png" alt="每周内容选题建议">
+                                <img src="task-picture/edit.png" alt="每周内容选题建议">
                             </div>
                             <div class="template-info">
                                 <div class="template-name">每周内容选题建议</div>
@@ -1493,7 +1578,7 @@
 
                         <div class="template-card">
                             <div class="template-icon">
-                                <img src="picture/to do.png" alt="每日代办完成度检查">
+                                <img src="task-picture/to do.png" alt="每日代办完成度检查">
                             </div>
                             <div class="template-info">
                                 <div class="template-name">每日代办完成度检查</div>
@@ -1535,9 +1620,80 @@
                         </button>
                     </div>
 
+                    <!-- 标签栏 -->
+                    <div class="task-tabs">
+                        <div class="task-tab-item active" onclick="switchTaskTab('my')">我的任务</div>
+                        <div class="task-tab-item" onclick="switchTaskTab('template')">任务模版</div>
+                    </div>
+
                     <!-- 任务列表 -->
                     <div class="task-list" id="taskList">
                         <!-- 任务项将通过JavaScript动态添加 -->
+                    </div>
+
+                    <!-- 任务模板内容 -->
+                    <div class="template-content" id="templateContent" style="display: none;">
+                        <div class="template-grid">
+                            <div class="template-card" onclick="openTemplateModal('每日行业资讯简报', '新闻情台', '搜集 [AI / 科技 / 财经 / 教育] 等行业的最新动态，5条核心新闻', '08:30', [0,1,2,3,4])">
+                                <div class="template-icon">
+                                    <img src="task-picture/note.png" alt="每日行业资讯简报">
+                                </div>
+                                <div class="template-info">
+                                    <div class="template-name">每日行业资讯简报</div>
+                                    <div class="template-desc">[每天 8:30] 自动搜集 [AI / 科技 / 财经 / 教育] 等行业的最新动态，5条核心新闻</div>
+                                </div>
+                                <div class="template-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-icon">
+                                    <img src="task-picture/stock.png" alt="每日基金/股票推荐">
+                                </div>
+                                <div class="template-info">
+                                    <div class="template-name">每日基金/股票推荐</div>
+                                    <div class="template-desc">[每日 08:00] 结合市场行情，推荐今日值得关注的 2 只基金或股票，附上理由</div>
+                                </div>
+                                <div class="template-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-icon">
+                                    <img src="task-picture/edit.png" alt="每周内容选题建议">
+                                </div>
+                                <div class="template-info">
+                                    <div class="template-name">每周内容选题建议</div>
+                                    <div class="template-desc">[每周一 10:00] 结合热点，自动生成 3-5 个本周可以写的选题方向</div>
+                                </div>
+                                <div class="template-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-icon">
+                                    <img src="task-picture/to do.png" alt="每日代办完成度检查">
+                                </div>
+                                <div class="template-info">
+                                    <div class="template-name">每日代办完成度检查</div>
+                                    <div class="template-desc">【每日 21:00】检查今天的目标完成情况，提醒明天的待办事项</div>
+                                </div>
+                                <div class="template-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -1809,6 +1965,22 @@
             document.getElementById('taskListPage').style.display = 'none';
         }
 
+        // 切换任务标签
+        function switchTaskTab(tab) {
+            document.querySelectorAll('.task-tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            if (tab === 'template') {
+                document.getElementById('taskList').style.display = 'none';
+                document.getElementById('templateContent').style.display = 'block';
+            } else {
+                document.getElementById('taskList').style.display = 'flex';
+                document.getElementById('templateContent').style.display = 'none';
+                renderTaskList();
+            }
+        }
+
         // 渲染任务列表
         function renderTaskList() {
             const taskList = document.getElementById('taskList');
@@ -1823,11 +1995,38 @@
                             ${task.name}
                             <span class="task-item-tag">${task.expert}</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 12px;">
-                            <label class="task-toggle">
-                                <input type="checkbox" ${task.enabled ? 'checked' : ''} onchange="toggleTask(${task.id})">
-                                <span class="task-toggle-slider"></span>
-                            </label>
+                        <label class="task-toggle">
+                            <input type="checkbox" ${task.enabled ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                            <span class="task-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="task-item-desc">${task.prompt}</div>
+                    <div class="task-item-footer">
+                        <div class="task-item-footer-left">
+                            <div class="task-item-time">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                工作日 ${task.time}
+                            </div>
+                            <div class="task-item-status">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                上次：未执行
+                            </div>
+                        </div>
+                        <div class="task-footer-actions">
+                            <button class="task-execute-btn" onclick="executeTask(${task.id})">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                执行一次
+                            </button>
                             <div class="task-more" onclick="toggleTaskMore(this)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <circle cx="12" cy="5" r="1"></circle>
@@ -1835,12 +2034,6 @@
                                     <circle cx="12" cy="19" r="1"></circle>
                                 </svg>
                                 <div class="task-more-menu">
-                                    <div class="task-more-item" onclick="executeTask(${task.id})">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                        </svg>
-                                        执行一次
-                                    </div>
                                     <div class="task-more-item" onclick="editTask(${task.id})">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -1857,25 +2050,6 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="task-item-desc">${task.prompt}</div>
-                    <div class="task-item-footer">
-                        <div class="task-item-time">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            工作日 ${task.time}
-                        </div>
-                        <div class="task-item-status">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            上次：未执行
                         </div>
                     </div>
                 `;
