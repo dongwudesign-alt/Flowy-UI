@@ -475,19 +475,6 @@
             stroke: currentColor;
         }
 
-        .shrink-btn .shrink-icon {
-            transition: all 0.3s;
-        }
-
-        .shrink-btn.active .shrink-icon {
-            fill: currentColor;
-            stroke: currentColor;
-        }
-
-        .shrink-btn.active .shrink-icon line {
-            stroke: white;
-        }
-
         /* 内容区域 */
         .content-area {
             flex: 1;
@@ -495,6 +482,14 @@
             padding: 30px 50px;
             display: flex;
             flex-direction: column;
+        }
+
+        .content-center {
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
         }
 
         .welcome-section {
@@ -656,33 +651,6 @@
         .skill-illustration svg {
             max-width: 100%;
             max-height: 100%;
-        }
-
-        .refresh-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 20px;
-            background: white;
-            color: var(--text-secondary);
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-left: auto;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: none;
-        }
-
-        .refresh-btn:hover {
-            background: var(--bg-hover);
-            color: var(--text-primary);
-        }
-
-        .refresh-btn svg {
-            width: 14px;
-            height: 14px;
         }
 
         /* 输入区域 */
@@ -975,6 +943,7 @@
         .agent-item-wrapper .agent-item {
             margin-bottom: 0;
             position: relative;
+            cursor: pointer;
         }
 
         .agent-item-wrapper:hover .agent-actions {
@@ -1758,12 +1727,6 @@
                                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
                             </svg>
                         </button>
-                        <button class="icon-btn shrink-btn" title="缩小上下文" onclick="this.classList.toggle('active')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-icon">
-                                <circle cx="12" cy="12" r="10"/>
-                                <line x1="8" y1="12" x2="16" y2="12"/>
-                            </svg>
-                        </button>
                         <button class="icon-btn brain-btn" title="大脑" onclick="this.classList.toggle('active')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="brain-icon">
                                 <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
@@ -1777,6 +1740,7 @@
                     <!-- 对话消息区域 -->
                     <div class="chat-messages" id="chatMessages"></div>
 
+                    <div class="content-center">
                     <!-- 默认显示FlowyAIPC页面 -->
                     <div class="welcome-section" id="flowyWelcome">
                         <h1 class="welcome-title">
@@ -1880,15 +1844,6 @@
                         </div>
                     </div>
 
-                    <button class="refresh-btn" id="refreshBtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 4 23 10 17 10"/>
-                            <polyline points="1 20 1 14 7 14"/>
-                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-                        </svg>
-                        <span>换一换</span>
-                    </button>
-
                     <div class="skills-grid" id="skillsGrid">
                         <div class="skill-card">
                             <div class="skill-title">安装你的第一个Skill</div>
@@ -1918,6 +1873,7 @@
                                 <img src="picture/手机远程.png" alt="手机远程办公" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
 
@@ -2016,13 +1972,6 @@
                                         <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
                                     </svg>
                                 </button>
-                                <button class="action-btn">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                                        <line x1="12" y1="19" x2="12" y2="22"/>
-                                    </svg>
-                                </button>
                                 <button class="send-btn">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <line x1="22" y1="2" x2="11" y2="13"/>
@@ -2077,16 +2026,6 @@
                     this.classList.add('active');
                 }
             });
-        });
-
-        // 换一换按钮动画
-        document.querySelector('.refresh-btn').addEventListener('click', function() {
-            const svg = this.querySelector('svg');
-            svg.style.transition = 'transform 0.5s';
-            svg.style.transform = 'rotate(360deg)';
-            setTimeout(() => {
-                svg.style.transform = 'rotate(0deg)';
-            }, 500);
         });
 
         // 输入框焦点效果
@@ -2245,7 +2184,6 @@
             const flowyWelcome = document.getElementById('flowyWelcome');
             const pmPage = document.getElementById('pmPage');
             const gameDesignerPage = document.getElementById('gameDesignerPage');
-            const refreshBtn = document.getElementById('refreshBtn');
             const skillsGrid = document.getElementById('skillsGrid');
             
             // 隐藏所有专属页面的辅助函数
@@ -2258,7 +2196,6 @@
             function showDefaultPage() {
                 hideAllSpecialPages();
                 if (flowyWelcome) flowyWelcome.style.display = 'block';
-                if (refreshBtn) refreshBtn.style.display = 'flex';
                 if (skillsGrid) skillsGrid.style.display = 'grid';
             }
             
@@ -2279,14 +2216,12 @@
                         // 显示产品经理页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
-                        if (refreshBtn) refreshBtn.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (pmPage) pmPage.style.display = 'flex';
                     } else if (agentName === '游戏设计师') {
                         // 显示游戏设计师页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
-                        if (refreshBtn) refreshBtn.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
                     } else if (agentName === 'AI助手') {
@@ -2324,6 +2259,27 @@
                             svg.style.transform = 'rotate(0deg)';
                         }
                         svg.style.transition = 'transform 0.2s';
+                    });
+                }
+                
+                // 点击卡片整个区域展开/收起
+                const agentItem = wrapper.querySelector('.agent-item');
+                if (agentItem && history) {
+                    agentItem.addEventListener('click', function(e) {
+                        history.classList.toggle('expanded');
+                        
+                        // 同步更新箭头图标
+                        if (toggleBtn) {
+                            const svg = toggleBtn.querySelector('svg');
+                            if (svg) {
+                                if (history.classList.contains('expanded')) {
+                                    svg.style.transform = 'rotate(180deg)';
+                                } else {
+                                    svg.style.transform = 'rotate(0deg)';
+                                }
+                                svg.style.transition = 'transform 0.2s';
+                            }
+                        }
                     });
                 }
                 
@@ -2366,7 +2322,6 @@
             const contentArea = document.getElementById('contentArea');
             const flowyWelcome = document.getElementById('flowyWelcome');
             const skillsGrid = document.getElementById('skillsGrid');
-            const refreshBtn = document.getElementById('refreshBtn');
             const inputEditor = document.querySelector('.input-editor');
 
             // 显示对话区域，隐藏欢迎页面
@@ -2374,7 +2329,6 @@
                 chatMessages.classList.add('active');
                 if (flowyWelcome) flowyWelcome.style.display = 'none';
                 if (skillsGrid) skillsGrid.style.display = 'none';
-                if (refreshBtn) refreshBtn.style.display = 'none';
                 // 滚动到底部
                 setTimeout(() => {
                     contentArea.scrollTop = contentArea.scrollHeight;
@@ -2428,21 +2382,7 @@
                                         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
                                     </svg>
                                 </button>
-                                <button class="message-action-btn" title="朗读">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                                    </svg>
-                                </button>
-                                <button class="message-action-btn" title="分享">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="18" cy="5" r="3"/>
-                                        <circle cx="6" cy="12" r="3"/>
-                                        <circle cx="18" cy="19" r="3"/>
-                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                                    </svg>
-                                </button>
+
                             </div>
                         </div>
                     </div>

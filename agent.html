@@ -475,19 +475,6 @@
             stroke: currentColor;
         }
 
-        .shrink-btn .shrink-icon {
-            transition: all 0.3s;
-        }
-
-        .shrink-btn.active .shrink-icon {
-            fill: currentColor;
-            stroke: currentColor;
-        }
-
-        .shrink-btn.active .shrink-icon line {
-            stroke: white;
-        }
-
         /* 内容区域 */
         .content-area {
             flex: 1;
@@ -656,33 +643,6 @@
         .skill-illustration svg {
             max-width: 100%;
             max-height: 100%;
-        }
-
-        .refresh-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 20px;
-            background: white;
-            color: var(--text-secondary);
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-left: auto;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: none;
-        }
-
-        .refresh-btn:hover {
-            background: var(--bg-hover);
-            color: var(--text-primary);
-        }
-
-        .refresh-btn svg {
-            width: 14px;
-            height: 14px;
         }
 
         /* 输入区域 */
@@ -975,6 +935,7 @@
         .agent-item-wrapper .agent-item {
             margin-bottom: 0;
             position: relative;
+            cursor: pointer;
         }
 
         .agent-item-wrapper:hover .agent-actions {
@@ -3378,18 +3339,7 @@
             });
         });
 
-        // 换一换按钮动画
-        const refreshBtn = document.querySelector('.refresh-btn');
-        if (refreshBtn) {
-            refreshBtn.addEventListener('click', function() {
-                const svg = this.querySelector('svg');
-                svg.style.transition = 'transform 0.5s';
-                svg.style.transform = 'rotate(360deg)';
-                setTimeout(() => {
-                    svg.style.transform = 'rotate(0deg)';
-                }, 500);
-            });
-        }
+
 
         // 输入框焦点效果
         const inputContainer = document.querySelector('.input-container');
@@ -3558,7 +3508,6 @@
             const flowyWelcome = document.getElementById('flowyWelcome');
             const pmPage = document.getElementById('pmPage');
             const gameDesignerPage = document.getElementById('gameDesignerPage');
-            const refreshBtn = document.getElementById('refreshBtn');
             const skillsGrid = document.getElementById('skillsGrid');
             
             // 隐藏所有专属页面的辅助函数
@@ -3571,7 +3520,6 @@
             function showDefaultPage() {
                 hideAllSpecialPages();
                 if (flowyWelcome) flowyWelcome.style.display = 'block';
-                if (refreshBtn) refreshBtn.style.display = 'flex';
                 if (skillsGrid) skillsGrid.style.display = 'grid';
             }
             
@@ -3592,14 +3540,12 @@
                         // 显示产品经理页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
-                        if (refreshBtn) refreshBtn.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (pmPage) pmPage.style.display = 'flex';
                     } else if (agentName === '游戏设计师') {
                         // 显示游戏设计师页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
-                        if (refreshBtn) refreshBtn.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
                     } else if (agentName === 'AI助手') {
@@ -3637,6 +3583,27 @@
                             svg.style.transform = 'rotate(0deg)';
                         }
                         svg.style.transition = 'transform 0.2s';
+                    });
+                }
+                
+                // 点击卡片整个区域展开/收起
+                const agentItem = wrapper.querySelector('.agent-item');
+                if (agentItem && history) {
+                    agentItem.addEventListener('click', function(e) {
+                        history.classList.toggle('expanded');
+                        
+                        // 同步更新箭头图标
+                        if (toggleBtn) {
+                            const svg = toggleBtn.querySelector('svg');
+                            if (svg) {
+                                if (history.classList.contains('expanded')) {
+                                    svg.style.transform = 'rotate(180deg)';
+                                } else {
+                                    svg.style.transform = 'rotate(0deg)';
+                                }
+                                svg.style.transition = 'transform 0.2s';
+                            }
+                        }
                     });
                 }
                 
@@ -3679,7 +3646,6 @@
             const contentArea = document.getElementById('contentArea');
             const flowyWelcome = document.getElementById('flowyWelcome');
             const skillsGrid = document.getElementById('skillsGrid');
-            const refreshBtn = document.getElementById('refreshBtn');
             const inputEditor = document.querySelector('.input-editor');
 
             // 显示对话区域，隐藏欢迎页面
@@ -3687,7 +3653,6 @@
                 chatMessages.classList.add('active');
                 if (flowyWelcome) flowyWelcome.style.display = 'none';
                 if (skillsGrid) skillsGrid.style.display = 'none';
-                if (refreshBtn) refreshBtn.style.display = 'none';
                 // 滚动到底部
                 setTimeout(() => {
                     contentArea.scrollTop = contentArea.scrollHeight;
@@ -3741,21 +3706,7 @@
                                         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
                                     </svg>
                                 </button>
-                                <button class="message-action-btn" title="朗读">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                                    </svg>
-                                </button>
-                                <button class="message-action-btn" title="分享">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="18" cy="5" r="3"/>
-                                        <circle cx="6" cy="12" r="3"/>
-                                        <circle cx="18" cy="19" r="3"/>
-                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                                    </svg>
-                                </button>
+
                             </div>
                         </div>
                     </div>
