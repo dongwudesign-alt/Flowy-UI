@@ -1375,7 +1375,7 @@
             background: #b0b0b0;
         }
 
-        /* Agent 商店样式 */
+        /* 专家商店样式 */
         .main-content {
             flex: 1;
             display: flex;
@@ -1887,6 +1887,38 @@
             margin: 0;
         }
 
+        .manage-header-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .manage-edit-name-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .manage-edit-name-btn:hover {
+            color: #f97316;
+            background: #fef3c7;
+        }
+
+        .manage-edit-name-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
         .manage-header-id {
             font-size: 13px;
             color: #94a3b8;
@@ -1898,7 +1930,7 @@
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: #3b82f6;
+            background: #f97316;
             color: white;
             border: none;
             border-radius: 8px;
@@ -1909,7 +1941,7 @@
         }
 
         .manage-chat-btn:hover {
-            background: #2563eb;
+            background: #ea580c;
         }
 
         .manage-chat-btn svg {
@@ -1953,8 +1985,8 @@
         }
 
         .manage-agent-item.active {
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            border: 1px solid #f97316;
         }
 
         .manage-agent-avatar {
@@ -2018,7 +2050,7 @@
         }
 
         .manage-tab-item.active {
-            color: #3b82f6;
+            color: #f97316;
             font-weight: 500;
         }
 
@@ -2029,7 +2061,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: #3b82f6;
+            background: #f97316;
             border-radius: 1px;
         }
 
@@ -2185,7 +2217,7 @@
             background: #e2e8f0;
         }
 
-        /* 新建 Agent 弹窗 */
+        /* 新建专家弹窗 */
         .create-agent-overlay {
             position: fixed;
             top: 0;
@@ -2837,14 +2869,14 @@
                 <!-- Tab 导航 -->
                 <div class="store-tabs" id="storeTabs">
                     <div class="tab-group">
-                        <div class="tab-item active" onclick="switchTab('store')">Agent 商店</div>
-                        <div class="tab-item" onclick="switchTab('manage')">Agent 管理</div>
+                        <div class="tab-item active" onclick="switchTab('store')">专家商店</div>
+                        <div class="tab-item" onclick="switchTab('manage')">专家管理</div>
                     </div>
                     <button class="btn-new-agent" onclick="createNewAgent()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M12 5v14M5 12h14"/>
                         </svg>
-                        新建 Agent
+                        新建专家
                     </button>
                 </div>
 
@@ -3088,7 +3120,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M19 12H5M12 19l-7-7 7-7"/>
                         </svg>
-                        <span>Agent 商店</span>
+                        <span>专家商店</span>
                     </div>
 
                     <!-- 头部信息 -->
@@ -3220,7 +3252,15 @@
                                         <img src="agent Avatar/播客配音助手.png" alt="Main Agent" id="manageAvatarImg">
                                     </div>
                                     <div class="manage-header-info">
-                                        <h2 class="manage-header-title" id="manageHeaderTitle">Main Agent</h2>
+                                        <div class="manage-header-title-row">
+                                            <h2 class="manage-header-title" id="manageHeaderTitle">Main Agent</h2>
+                                            <button class="manage-edit-name-btn" title="修改名称" onclick="editAgentName()">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
                                         <p class="manage-header-id" id="manageHeaderId">ID: main</p>
                                     </div>
                                 </div>
@@ -3239,7 +3279,6 @@
                                 <div class="manage-tab-item">手机远程 (1)</div>
                                 <div class="manage-tab-item">文件</div>
                                 <div class="manage-tab-item">心跳</div>
-                                <div class="manage-tab-item">知识库</div>
                             </div>
 
                             <!-- 概览内容 -->
@@ -3262,11 +3301,11 @@
                                             </div>
                                         </div>
                                         <div class="manage-info-row">
-                                            <span class="manage-info-label">Agent 名称</span>
+                                            <span class="manage-info-label">专家名称</span>
                                             <span class="manage-info-value" id="manageInfoName">Main Agent</span>
                                         </div>
                                         <div class="manage-info-row">
-                                            <span class="manage-info-label">Agent ID</span>
+                                            <span class="manage-info-label">专家 ID</span>
                                             <span class="manage-info-value" id="manageInfoId">main</span>
                                         </div>
                                     </div>
@@ -3933,12 +3972,12 @@
             }
         }
 
-        // 新建 Agent 函数
+        // 新建专家函数
         function createNewAgent() {
             document.getElementById('createAgentModal').classList.add('active');
         }
 
-        // 关闭新建 Agent 弹窗
+        // 关闭新建专家弹窗
         function closeCreateAgentModal() {
             document.getElementById('createAgentModal').classList.remove('active');
         }
@@ -4017,6 +4056,48 @@
         function goToChatFromCreate() {
             closeCreateSuccessModal();
             switchTab('chat');
+        }
+
+        // 编辑 Agent 名称
+        function editAgentName() {
+            const title = document.getElementById('manageHeaderTitle');
+            const currentName = title.textContent;
+            
+            // 创建输入框
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.className = 'manage-name-input';
+            input.style.cssText = 'font-size: 18px; font-weight: 600; border: 1px solid #f97316; border-radius: 4px; padding: 2px 8px; outline: none; width: 200px; font-family: inherit;';
+            
+            title.style.display = 'none';
+            title.parentNode.insertBefore(input, title.nextSibling);
+            input.focus();
+            input.select();
+            
+            function save() {
+                const newName = input.value.trim() || currentName;
+                title.textContent = newName;
+                title.style.display = '';
+                input.remove();
+                
+                // 更新列表中当前选中的 Agent 名称
+                const activeItem = document.querySelector('.manage-agent-item.active .manage-agent-name');
+                if (activeItem) activeItem.textContent = newName;
+                document.getElementById('manageInfoName').textContent = newName;
+            }
+            
+            input.addEventListener('blur', save);
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    save();
+                }
+                if (e.key === 'Escape') {
+                    title.style.display = '';
+                    input.remove();
+                }
+            });
         }
 
         // 选择管理页面的 Agent
@@ -4147,12 +4228,12 @@
         });
     </script>
 
-    <!-- 新建 Agent 弹窗 -->
+    <!-- 新建专家弹窗 -->
     <div class="create-agent-overlay" id="createAgentModal">
         <div class="create-agent-modal">
             <div class="create-agent-header">
                 <div>
-                    <div class="create-agent-title">创建<span style="color: #f97316;">Agent</span></div>
+                    <div class="create-agent-title">创建<span style="color: #f97316;">专家</span></div>
                 </div>
                 <button class="create-agent-close" onclick="closeCreateAgentModal()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
