@@ -1811,49 +1811,89 @@
                         </div>
                     </div>
 
-                    <!-- 游戏设计师页面 -->
-                    <div class="pm-page" id="gameDesignerPage" style="display: none;">
+                    <!-- 办公交付助理页面 -->
+                    <div class="pm-page" id="officePage" style="display: none;">
                         <div class="pm-avatar">
-                            <svg width="120" height="120" viewBox="0 0 120 120">
-                                <!-- 游戏手柄主体 -->
-                                <path d="M25 50 Q25 35 40 35 L80 35 Q95 35 95 50 L95 70 Q95 85 80 85 L40 85 Q25 85 25 70 Z" fill="#a855f7"/>
-                                <!-- 手柄左侧握把 -->
-                                <ellipse cx="35" cy="75" rx="15" ry="18" fill="#9333ea"/>
-                                <!-- 手柄右侧握把 -->
-                                <ellipse cx="85" cy="75" rx="15" ry="18" fill="#9333ea"/>
-                                <!-- 方向键背景 -->
-                                <circle cx="45" cy="55" r="12" fill="#7c3aed"/>
-                                <!-- 方向键十字 -->
-                                <rect x="42" y="48" width="6" height="14" rx="1" fill="#fff"/>
-                                <rect x="38" y="52" width="14" height="6" rx="1" fill="#fff"/>
-                                <!-- 右侧功能键背景 -->
-                                <circle cx="75" cy="55" r="12" fill="#7c3aed"/>
-                                <!-- 功能键 - 彩色按钮 -->
-                                <circle cx="75" cy="50" r="3" fill="#fbbf24"/>
-                                <circle cx="80" cy="55" r="3" fill="#34d399"/>
-                                <circle cx="75" cy="60" r="3" fill="#60a5fa"/>
-                                <circle cx="70" cy="55" r="3" fill="#f87171"/>
-                                <!-- 中间装饰线 -->
-                                <rect x="55" y="52" width="10" height="2" rx="1" fill="#7c3aed"/>
-                                <rect x="55" y="58" width="10" height="2" rx="1" fill="#7c3aed"/>
-                                <!-- 手柄连接线 -->
-                                <path d="M60 35 Q60 25 70 20" stroke="#a855f7" stroke-width="3" fill="none"/>
-                                <!-- 星星装饰 -->
-                                <text x="85" y="25" font-size="16" fill="#fbbf24">✦</text>
-                            </svg>
+                            <img src="agent Avatar/办公交付助理.png" alt="办公交付助理" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
                         </div>
                         <h1 class="pm-title">
-                            Hi，我是游戏设计师
+                            Hi，我是办公交付助理
                             <span class="pm-sparkle">✦</span>
                         </h1>
-                        <p class="pm-subtitle">游戏机制+系统设计+数值平衡，好玩是王道</p>
+                        <p class="pm-subtitle">活动策划整理+Word报告+Excel表格，专业交付一步到位</p>
                         <div class="pm-suggestions">
                             <div class="pm-suggestion-item" style="background-color: #ffffff;">
-                                <span>帮我设计roguelike游戏的数值系统</span>
+                                <span>把零散的活动策划要点整理成一份可执行交付 brief</span>
                                 <span class="pm-arrow">→</span>
                             </div>
                             <div class="pm-suggestion-item" style="background-color: #ffffff;">
-                                <span>分析这个游戏关卡设计的优缺点</span>
+                                <span>按统一口径生成配套 Word 报告 + Excel 数据表格</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 超能开发官页面 -->
+                    <div class="pm-page" id="devPage" style="display: none;">
+                        <div class="pm-avatar">
+                            <img src="agent Avatar/超能开发官.png" alt="超能开发官" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+                        </div>
+                        <h1 class="pm-title">
+                            Hi，我是超能开发官
+                            <span class="pm-sparkle">✦</span>
+                        </h1>
+                        <p class="pm-subtitle">工具开发+代码审查+测试清单，高效开发全流程</p>
+                        <div class="pm-suggestions">
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>我要做一个文件批量重命名小工具，给我走完整头脑风暴 + 分步带测试点的实施计划</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>现有开发分支代码，帮我核对交付测试清单，给出合并 / 暂缓 / 保留 / 丢弃四种判断依据</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 股票分析助手页面 -->
+                    <div class="pm-page" id="stockPage" style="display: none;">
+                        <div class="pm-avatar">
+                            <img src="agent Avatar/股票分析助手.png" alt="股票分析助手" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+                        </div>
+                        <h1 class="pm-title">
+                            Hi，我是股票分析助手
+                            <span class="pm-sparkle">✦</span>
+                        </h1>
+                        <p class="pm-subtitle">自选股复盘+估值研究+财务分析，投资决策好帮手</p>
+                        <div class="pm-suggestions">
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>基于我的自选股列表，生成一份周度复盘 Markdown 简报</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>对 300750 做估值、财务、成长性、风险四维结构化研究备忘录</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 跨境电商操盘助手页面 -->
+                    <div class="pm-page" id="crossborderPage" style="display: none;">
+                        <div class="pm-avatar">
+                            <img src="agent Avatar/跨境电商操盘助手.png" alt="跨境电商操盘助手" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+                        </div>
+                        <h1 class="pm-title">
+                            Hi，我是跨境电商操盘助手
+                            <span class="pm-sparkle">✦</span>
+                        </h1>
+                        <p class="pm-subtitle">利润测算+竞品对标+亚马逊运营，跨境出海一站式</p>
+                        <div class="pm-suggestions">
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>帮我测算亚马逊美国站家居类目新品手机支架的利润，输出 markdown 分析报告</span>
+                                <span class="pm-arrow">→</span>
+                            </div>
+                            <div class="pm-suggestion-item" style="background-color: #ffffff;">
+                                <span>现有 ASIN 厨房保鲜盒，提供成本 3.2 美金，做竞品对标与盈利测算</span>
                                 <span class="pm-arrow">→</span>
                             </div>
                         </div>
@@ -2198,13 +2238,19 @@
             const agentItems = document.querySelectorAll('.agent-item');
             const flowyWelcome = document.getElementById('flowyWelcome');
             const pmPage = document.getElementById('pmPage');
-            const gameDesignerPage = document.getElementById('gameDesignerPage');
+            const officePage = document.getElementById('officePage');
+            const devPage = document.getElementById('devPage');
+            const stockPage = document.getElementById('stockPage');
+            const crossborderPage = document.getElementById('crossborderPage');
             const skillsGrid = document.getElementById('skillsGrid');
             
             // 隐藏所有专属页面的辅助函数
             function hideAllSpecialPages() {
                 if (pmPage) pmPage.style.display = 'none';
-                if (gameDesignerPage) gameDesignerPage.style.display = 'none';
+                if (officePage) officePage.style.display = 'none';
+                if (devPage) devPage.style.display = 'none';
+                if (stockPage) stockPage.style.display = 'none';
+                if (crossborderPage) crossborderPage.style.display = 'none';
             }
             
             // 显示默认页面的辅助函数
@@ -2233,12 +2279,30 @@
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (pmPage) pmPage.style.display = 'flex';
-                    } else if (agentName === '游戏设计师') {
-                        // 显示游戏设计师页面
+                    } else if (agentName === '办公交付助理') {
+                        // 显示办公交付助理页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
-                        if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
+                        if (officePage) officePage.style.display = 'flex';
+                    } else if (agentName === '超能开发官') {
+                        // 显示超能开发官页面
+                        hideAllSpecialPages();
+                        if (flowyWelcome) flowyWelcome.style.display = 'none';
+                        if (skillsGrid) skillsGrid.style.display = 'none';
+                        if (devPage) devPage.style.display = 'flex';
+                    } else if (agentName === '股票分析助手') {
+                        // 显示股票分析助手页面
+                        hideAllSpecialPages();
+                        if (flowyWelcome) flowyWelcome.style.display = 'none';
+                        if (skillsGrid) skillsGrid.style.display = 'none';
+                        if (stockPage) stockPage.style.display = 'flex';
+                    } else if (agentName === '跨境电商操盘助手') {
+                        // 显示跨境电商操盘助手页面
+                        hideAllSpecialPages();
+                        if (flowyWelcome) flowyWelcome.style.display = 'none';
+                        if (skillsGrid) skillsGrid.style.display = 'none';
+                        if (crossborderPage) crossborderPage.style.display = 'flex';
                     } else if (agentName === 'AI专家') {
                         // 显示 AI专家 默认页面
                         showDefaultPage();
