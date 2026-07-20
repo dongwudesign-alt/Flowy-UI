@@ -475,6 +475,41 @@
             stroke: currentColor;
         }
 
+        .gateway-btn {
+            width: auto;
+            padding: 0 8px;
+            gap: 6px;
+        }
+
+        .gateway-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .gateway-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .gateway-dot.connected {
+            background-color: #22c55e;
+        }
+
+        .gateway-dot.disconnected {
+            background-color: #ef4444;
+        }
+
+        .gateway-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .gateway-btn:hover .gateway-text {
+            color: var(--text-primary);
+        }
+
         /* 内容区域 */
         .content-area {
             flex: 1;
@@ -1515,11 +1550,11 @@
                     <div class="agent-list">
                         <div class="agent-item-wrapper">
                             <div class="agent-item active">
-                                <div class="agent-avatar" style="background: #000000;">
-                                    <span style="color: white; font-weight: bold;">F</span>
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/AI专家.png" alt="AI专家" style="width: 100%; height: 100%; object-fit: cover;">
                                 </div>
                                 <div class="agent-info">
-                                    <div class="agent-name">AI助手</div>
+                                    <div class="agent-name">AI专家</div>
                                     <div class="agent-desc">随时随地，帮您高效干活</div>
                                 </div>
                                 <div class="agent-actions">
@@ -1660,48 +1695,48 @@
                             </div>
                         </div>
                         <div class="agent-item">
-                            <div class="agent-avatar" style="background: #ffe4e1;">
-                                <span>👩‍💼</span>
+                            <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                <img src="agent Avatar/播客配音助手.png" alt="播客配音助手" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div class="agent-info">
-                                <div class="agent-name">产品经理</div>
-                                <div class="agent-desc">结果导向、简洁高效、不说...</div>
+                                <div class="agent-name">播客配音助手</div>
+                                <div class="agent-desc">专业配音、音色丰富、声情并茂</div>
                             </div>
                         </div>
                         <div class="agent-item">
-                            <div class="agent-avatar" style="background: #e8d5f2;">
-                                <span>🎮</span>
+                            <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                <img src="agent Avatar/办公交付助理.png" alt="办公交付助理" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div class="agent-info">
-                                <div class="agent-name">游戏设计师</div>
-                                <div class="agent-desc">游戏机制+系统设计+数值平...</div>
+                                <div class="agent-name">办公交付助理</div>
+                                <div class="agent-desc">活动策划整理+Word报告+Excel表格</div>
                             </div>
                         </div>
                         <div class="agent-item">
-                            <div class="agent-avatar" style="background: #ff4757;">
-                                <span style="color: white; font-size: 12px;">红</span>
+                            <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                <img src="agent Avatar/超能开发官.png" alt="超能开发官" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div class="agent-info">
-                                <div class="agent-name">小红书爆款操盘手</div>
-                                <div class="agent-desc">从选题到爆款一条龙，你负...</div>
+                                <div class="agent-name">超能开发官</div>
+                                <div class="agent-desc">工具开发+代码审查+测试清单</div>
                             </div>
                         </div>
                         <div class="agent-item">
-                            <div class="agent-avatar" style="background: #2f3542;">
-                                <span style="color: white; font-weight: bold;">N</span>
+                            <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                <img src="agent Avatar/股票分析助手.png" alt="股票分析助手" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div class="agent-info">
-                                <div class="agent-name">Notion专家</div>
-                                <div class="agent-desc">精通Notion，自动搭建高效...</div>
+                                <div class="agent-name">股票分析助手</div>
+                                <div class="agent-desc">自选股复盘+估值研究+财务分析</div>
                             </div>
                         </div>
                         <div class="agent-item">
-                            <div class="agent-avatar" style="background: #74b9ff;">
-                                <span>🎓</span>
+                            <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                <img src="agent Avatar/跨境电商操盘助手.png" alt="跨境电商操盘助手" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div class="agent-info">
-                                <div class="agent-name">高考志愿填报顾问</div>
-                                <div class="agent-desc">精准专业，每分都不浪费</div>
+                                <div class="agent-name">跨境电商操盘助手</div>
+                                <div class="agent-desc">利润测算+竞品对标+亚马逊运营</div>
                             </div>
                         </div>
                     </div>
@@ -1720,6 +1755,10 @@
                         <span class="buy-btn">购买</span>
                     </div>
                     <div class="header-actions">
+                        <button class="icon-btn gateway-btn" title="网关状态">
+                            <span class="gateway-text">网关</span>
+                            <span class="gateway-dot connected"></span>
+                        </button>
                         <button class="icon-btn" title="刷新">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="23 4 23 10 17 10"/>
@@ -1744,53 +1783,29 @@
                     <!-- 默认显示FlowyAIPC页面 -->
                     <div class="welcome-section" id="flowyWelcome">
                         <h1 class="welcome-title">
-                            Hi，我是AI助手
+                            Hi，我是AI专家
                             <span class="sparkle">✨</span>
                         </h1>
                         <p class="welcome-subtitle">随时随地，帮您高效干活</p>
                     </div>
 
-                    <!-- 产品经理页面 -->
+                    <!-- 播客配音助手页面 -->
                     <div class="pm-page" id="pmPage" style="display: none;">
                         <div class="pm-avatar">
-                            <svg width="120" height="120" viewBox="0 0 120 120">
-                                <!-- 头发 -->
-                                <ellipse cx="60" cy="45" rx="35" ry="30" fill="#ffb6c1"/>
-                                <path d="M25 45 Q25 20 60 15 Q95 20 95 45" fill="#ffb6c1"/>
-                                <!-- 脸 -->
-                                <ellipse cx="60" cy="55" rx="28" ry="32" fill="#ffe4d6"/>
-                                <!-- 眼睛 -->
-                                <ellipse cx="50" cy="52" rx="4" ry="5" fill="#333"/>
-                                <ellipse cx="70" cy="52" rx="4" ry="5" fill="#333"/>
-                                <!-- 腮红 -->
-                                <ellipse cx="45" cy="62" rx="5" ry="3" fill="#ffb6c1" opacity="0.6"/>
-                                <ellipse cx="75" cy="62" rx="5" ry="3" fill="#ffb6c1" opacity="0.6"/>
-                                <!-- 嘴巴 -->
-                                <path d="M55 68 Q60 72 65 68" stroke="#ff9999" stroke-width="2" fill="none"/>
-                                <!-- 身体/衣服 -->
-                                <path d="M35 85 Q60 80 85 85 L90 110 L30 110 Z" fill="#fff"/>
-                                <!-- 电脑 -->
-                                <rect x="45" y="75" width="30" height="20" rx="2" fill="#e0e0e0"/>
-                                <rect x="47" y="77" width="26" height="14" rx="1" fill="#87ceeb"/>
-                                <!-- 柯基 -->
-                                <ellipse cx="85" cy="95" rx="15" ry="10" fill="#f4a460"/>
-                                <ellipse cx="95" cy="88" rx="8" ry="7" fill="#f4a460"/>
-                                <ellipse cx="98" cy="85" rx="3" ry="2" fill="#333"/>
-                                <ellipse cx="92" cy="85" rx="3" ry="2" fill="#333"/>
-                            </svg>
+                            <img src="agent Avatar/播客配音助手.png" alt="播客配音助手" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
                         </div>
                         <h1 class="pm-title">
-                            Hi，我是产品经理
+                            Hi，我是播客配音助手
                             <span class="pm-sparkle">✦</span>
                         </h1>
-                        <p class="pm-subtitle">结果导向、简洁高效、不说废话的产品负责人</p>
+                        <p class="pm-subtitle">专业配音、音色丰富、声情并茂的声音艺术家</p>
                         <div class="pm-suggestions">
                             <div class="pm-suggestion-item" style="background-color: #ffffff;">
-                                <span>帮我写一份产品需求文档</span>
+                                <span>请列出音色参考库，方便我进行选择</span>
                                 <span class="pm-arrow">→</span>
                             </div>
                             <div class="pm-suggestion-item" style="background-color: #ffffff;">
-                                <span>分析用户反馈帮我优先级排序需求</span>
+                                <span>用播音腔阅读古诗《春晓》，我要听口播试听稿</span>
                                 <span class="pm-arrow">→</span>
                             </div>
                         </div>
@@ -2212,8 +2227,8 @@
                     
                     const agentName = this.querySelector('.agent-name').textContent;
                     
-                    if (agentName === '产品经理') {
-                        // 显示产品经理页面
+                    if (agentName === '播客配音助手') {
+                        // 显示播客配音助手页面
                         hideAllSpecialPages();
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
@@ -2224,8 +2239,8 @@
                         if (flowyWelcome) flowyWelcome.style.display = 'none';
                         if (skillsGrid) skillsGrid.style.display = 'none';
                         if (gameDesignerPage) gameDesignerPage.style.display = 'flex';
-                    } else if (agentName === 'AI助手') {
-                        // 显示 AI助手 默认页面
+                    } else if (agentName === 'AI专家') {
+                        // 显示 AI专家 默认页面
                         showDefaultPage();
                     } else {
                         // 其他 Agent 显示默认页面
