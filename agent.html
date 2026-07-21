@@ -1631,6 +1631,20 @@
             font-weight: 500;
             color: #1e293b;
             margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .agent-store-version {
+            font-size: 10px;
+            font-weight: 600;
+            color: #f97316;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 4px;
+            padding: 1px 5px;
+            line-height: 1;
         }
 
         .agent-store-desc {
@@ -1665,6 +1679,22 @@
 
         .install-btn:hover {
             background: #f97316;
+        }
+
+        .install-btn.installed {
+            background: #22c55e;
+        }
+
+        .install-btn.installed:hover {
+            background: #16a34a;
+        }
+
+        .install-btn.update {
+            background: #f97316;
+        }
+
+        .install-btn.update:hover {
+            background: #ea580c;
         }
 
         .install-btn svg {
@@ -2946,7 +2976,7 @@
                             <img src="agent Avatar/播客配音助手.png" alt="播客配音助手" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">播客配音助手</div>
+                            <div class="agent-store-name">播客配音助手<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">帮你将写好的字稿变为能直接试听...</div>
                         </div>
                         <button class="install-btn" onclick="event.stopPropagation(); installAgent(this)">
@@ -2963,11 +2993,11 @@
                             <img src="agent Avatar/跨境电商操盘助手.png" alt="跨境电商操盘助手" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">跨境电商操盘助手</div>
+                            <div class="agent-store-name">跨境电商操盘助手<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">面向 Amazon 与 eBay 卖家的实...</div>
                         </div>
-                        <button class="install-btn" onclick="installAgent(this)">
-                            <span>安装</span>
+                        <button class="install-btn installed" onclick="installAgent(this)">
+                            <span>已安装</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="7 10 12 15 17 10"/>
@@ -2980,11 +3010,11 @@
                             <img src="agent Avatar/超能开发官.png" alt="超能开发官" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">超能开发官</div>
+                            <div class="agent-store-name">超能开发官<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">面向软件开发全流程的编排型...</div>
                         </div>
-                        <button class="install-btn" onclick="installAgent(this)">
-                            <span>安装</span>
+                        <button class="install-btn update" onclick="installAgent(this)">
+                            <span>更新</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="7 10 12 15 17 10"/>
@@ -2997,7 +3027,7 @@
                             <img src="agent Avatar/论文研读助手.png" alt="论文研读助手" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">论文研读助手</div>
+                            <div class="agent-store-name">论文研读助手<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">面向个人科研的全生命周期工作站...</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3014,7 +3044,7 @@
                             <img src="agent Avatar/新闻情报台.png" alt="新闻情报台" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">新闻情报台</div>
+                            <div class="agent-store-name">新闻情报台<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">面向中文用户的全网新闻情报台，...</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3031,7 +3061,7 @@
                             <img src="agent Avatar/办公交付助理.png" alt="办公交付助理" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">办公交付助理</div>
+                            <div class="agent-store-name">办公交付助理<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">跨格式办公交付编排器，把零散材...</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3048,7 +3078,7 @@
                             <img src="agent Avatar/网页PPT设计师.png" alt="网页PPT设计师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">网页PPT设计师</div>
+                            <div class="agent-store-name">网页PPT设计师<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">浏览器原生演示文稿工作室，从风...</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3062,10 +3092,10 @@
                     </div>
                     <div class="agent-store-card" data-agent-name="知识体系构建师">
                         <div class="agent-store-icon">
-                            <img src="agent Avatar/AI专家.png" alt="知识体系构建师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                            <img src="agent Avatar/知识体系构建师.png" alt="知识体系构建师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">知识体系构建师</div>
+                            <div class="agent-store-name">知识体系构建师<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">把碎片化的学习输入（文章、书籍...</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3082,7 +3112,7 @@
                             <img src="agent Avatar/股票量化回测师.png" alt="股票量化回测师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">股票量化回测师</div>
+                            <div class="agent-store-name">股票量化回测师<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">专注A股量化分析与预测助手</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
@@ -3099,8 +3129,44 @@
                             <img src="agent Avatar/股票分析助手.png" alt="股票分析助手" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
                         </div>
                         <div class="agent-store-info">
-                            <div class="agent-store-name">股票分析助手</div>
+                            <div class="agent-store-name">股票分析助手<span class="agent-store-version">v1.0</span></div>
                             <div class="agent-store-desc">面向 A 股优先的股票研究与跟踪...</div>
+                        </div>
+                        <button class="install-btn" onclick="installAgent(this)">
+                            <span>安装</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="agent-store-card" data-agent-name="AI樱桃助手">
+                        <div class="agent-store-icon">
+                            <img src="agent Avatar/AI樱桃助手.png" alt="AI樱桃助手" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        </div>
+                        <div class="agent-store-info">
+                            <div class="agent-store-name">AI樱桃助手<span class="agent-store-version">v1.0</span></div>
+                            <div class="agent-store-desc">你的贴心AI樱桃小助手，随时为你解答问题、提供建议</div>
+                        </div>
+                        <button class="install-btn" onclick="installAgent(this)">
+                            <span>安装</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="agent-store-card" data-agent-name="新媒体运营策略师">
+                        <div class="agent-store-icon">
+                            <img src="agent Avatar/新媒体运营策略师.png" alt="新媒体运营策略师" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        </div>
+                        <div class="agent-store-info">
+                            <div class="agent-store-name">新媒体运营策略师<span class="agent-store-version">v1.0</span></div>
+                            <div class="agent-store-desc">覆盖微信公众号、小红书、抖音等平台的内容策划与运营策略</div>
                         </div>
                         <button class="install-btn" onclick="installAgent(this)">
                             <span>安装</span>
