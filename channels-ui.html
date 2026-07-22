@@ -2368,6 +2368,8 @@
                         background: #f8f9fa;
                         border-radius: 10px;
                         margin-top: 16px;
+                        height: 68px;
+                        box-sizing: border-box;
                     }
                     .account-id {
                         font-size: 14px;
@@ -2394,11 +2396,123 @@
                         font-size: 13px;
                         color: #333;
                         cursor: pointer;
+                        position: relative;
+                        user-select: none;
+                        transition: all 0.2s;
+                        width: 240px;
+                        height: 40px;
+                        box-sizing: border-box;
+                    }
+                    .agent-select-text {
+                        flex: 1;
+                    }
+                    .account-agent-select:hover {
+                        border-color: #c0c0c0;
+                        background: #fafafa;
                     }
                     .account-agent-select svg {
                         width: 14px;
                         height: 14px;
                         color: #999;
+                    }
+                    .account-agent-dropdown {
+                        position: absolute;
+                        top: calc(100% + 4px);
+                        right: 0;
+                        min-width: 240px;
+                        background: #fff;
+                        border: 1px solid #e5e5e5;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                        padding: 4px;
+                        display: none;
+                        z-index: 10;
+                    }
+                    .account-agent-dropdown.active {
+                        display: block;
+                    }
+                    .account-agent-option {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 12px;
+                        border-radius: 6px;
+                        font-size: 13px;
+                        color: #333;
+                        cursor: pointer;
+                        transition: background 0.15s;
+                    }
+                    .account-agent-option:hover {
+                        background: #f5f5f5;
+                    }
+                    .account-agent-option svg {
+                        width: 14px;
+                        height: 14px;
+                        color: #999;
+                    }
+                    .agent-avatar {
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        flex-shrink: 0;
+                    }
+                    .account-agent-option .agent-avatar {
+                        width: 22px;
+                        height: 22px;
+                    }
+                    .account-agent-select .agent-avatar {
+                        width: 20px;
+                        height: 20px;
+                    }
+                    .account-actions {
+                        display: none;
+                        align-items: center;
+                        gap: 8px;
+                    }
+                    .account-actions.active {
+                        display: flex;
+                    }
+                    .account-action-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 4px;
+                        padding: 6px 12px;
+                        border-radius: 6px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        border: 1px solid transparent;
+                        transition: all 0.2s;
+                    }
+                    .account-action-btn svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .account-action-btn.edit {
+                        background: #f5f5f5;
+                        color: #666;
+                        border-color: #e0e0e0;
+                    }
+                    .account-action-btn.edit:hover {
+                        background: #eeeeee;
+                        color: #333;
+                    }
+                    .account-action-btn.delete {
+                        background: #fef2f2;
+                        color: #ef4444;
+                        border-color: #fecaca;
+                    }
+                    .account-action-btn.delete:hover {
+                        background: #fee2e2;
+                        color: #dc2626;
+                    }
+                    .configured-account.editing .account-agent {
+                        display: none;
+                    }
+                    .configured-account.editing .account-actions {
+                        display: flex;
                     }
                     .supported-grid {
                         display: grid;
@@ -2463,6 +2577,8 @@
                     .supported-icon.whatsapp { background: #25d366; color: white; }
                     .supported-icon.dingtalk { background: #3370ff; color: white; }
                     .supported-icon.wecom { background: #2bae66; color: white; }
+                    /* 微信卡片特殊标记 */
+                    .supported-card.wechat-card { cursor: pointer; }
                     .supported-info {
                         flex: 1;
                         min-width: 0;
@@ -2489,6 +2605,1911 @@
                         font-size: 13px;
                         color: #999;
                         line-height: 1.5;
+                    }
+
+                    /* WeChat 连接弹窗 */
+                    .wechat-modal-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .wechat-modal-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .wechat-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 420px;
+                        max-width: 90vw;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    .wechat-modal-overlay.active .wechat-modal {
+                        transform: scale(1) translateY(0);
+                    }
+                    .wechat-modal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                    }
+                    .wechat-modal-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .wechat-modal-icon {
+                        width: 28px;
+                        height: 28px;
+                        background: #07c160;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .wechat-modal-icon svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .wechat-modal-header-text {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .wechat-modal-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .wechat-modal-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .wechat-modal-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .wechat-modal-body {
+                        padding: 24px;
+                        height: 320px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        box-sizing: border-box;
+                    }
+                    .wechat-modal-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .wechat-modal-subtitle {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .wechat-modal-section-title {
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 12px;
+                    }
+                    .wechat-steps {
+                        font-size: 13px;
+                        color: #666;
+                        line-height: 1.8;
+                        margin-bottom: 24px;
+                    }
+                    .wechat-steps ol {
+                        padding-left: 18px;
+                        margin: 0;
+                    }
+                    .wechat-steps li {
+                        margin-bottom: 6px;
+                    }
+                    .wechat-modal-footer {
+                        display: flex;
+                        justify-content: center;
+                        padding: 0 24px 24px;
+                    }
+                    .wechat-btn-primary {
+                        padding: 10px 24px;
+                        background: #3b82f6;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .wechat-btn-primary:hover {
+                        background: #2563eb;
+                    }
+                    .wechat-btn-primary:disabled {
+                        background: #9ca3af;
+                        cursor: not-allowed;
+                    }
+                    /* QR Code 状态 */
+                    .wechat-qr-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        padding: 8px 0;
+                    }
+                    .wechat-qr-state.active {
+                        display: flex;
+                    }
+                    .wechat-qr-box {
+                        width: 180px;
+                        height: 180px;
+                        background: #1a1a1a;
+                        border-radius: 8px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        position: relative;
+                        overflow: hidden;
+                    }
+                    .wechat-qr-box::before {
+                        content: '';
+                        position: absolute;
+                        inset: 12px;
+                        background: repeating-linear-gradient(
+                            0deg,
+                            #fff 0px,
+                            #fff 6px,
+                            transparent 6px,
+                            transparent 12px
+                        ),
+                        repeating-linear-gradient(
+                            90deg,
+                            #fff 0px,
+                            #fff 6px,
+                            transparent 6px,
+                            transparent 12px
+                        );
+                        opacity: 0.15;
+                    }
+                    .wechat-qr-box::after {
+                        content: '';
+                        position: absolute;
+                        width: 40px;
+                        height: 40px;
+                        border: 4px solid #fff;
+                        border-radius: 4px;
+                    }
+                    .wechat-qr-hint {
+                        font-size: 13px;
+                        color: #666;
+                        margin-bottom: 12px;
+                    }
+                    .wechat-qr-refresh {
+                        font-size: 13px;
+                        color: #3b82f6;
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        padding: 6px 16px;
+                        border-radius: 6px;
+                        transition: background 0.2s;
+                    }
+                    .wechat-qr-refresh:hover {
+                        background: #eff6ff;
+                    }
+                    /* Loading 状态 */
+                    .wechat-loading-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 32px 0;
+                    }
+                    .wechat-loading-state.active {
+                        display: flex;
+                    }
+                    .wechat-spinner {
+                        width: 48px;
+                        height: 48px;
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+                    .wechat-spinner::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        border: 3px solid #e5e7eb;
+                        border-top-color: #3b82f6;
+                        animation: wechat-spin 0.9s linear infinite;
+                    }
+                    @keyframes wechat-spin {
+                        to { transform: rotate(360deg); }
+                    }
+                    .wechat-loading-title {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .wechat-loading-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .wechat-progress-bar {
+                        width: 200px;
+                        height: 3px;
+                        background: #e5e7eb;
+                        border-radius: 2px;
+                        overflow: hidden;
+                    }
+                    .wechat-progress-fill {
+                        height: 100%;
+                        width: 0%;
+                        background: #3b82f6;
+                        border-radius: 2px;
+                        transition: width 2.8s ease-out;
+                    }
+                    /* Success 状态 */
+                    .wechat-success-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 24px 0;
+                    }
+                    .wechat-success-state.active {
+                        display: flex;
+                    }
+                    .wechat-success-icon {
+                        width: 56px;
+                        height: 56px;
+                        background: #22c55e;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        animation: wechat-success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    @keyframes wechat-success-pop {
+                        0% { transform: scale(0); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                    .wechat-success-icon svg {
+                        width: 28px;
+                        height: 28px;
+                        color: white;
+                    }
+                    .wechat-success-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .wechat-success-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 24px;
+                    }
+                    .wechat-state {
+                        display: none;
+                        width: 100%;
+                    }
+                    .wechat-state.active {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        height: 100%;
+                    }
+
+                    /* ==================== Feishu 连接弹窗 ==================== */
+                    .feishu-modal-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .feishu-modal-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .feishu-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 440px;
+                        max-width: 90vw;
+                        height: 550px;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .feishu-modal-overlay.active .feishu-modal {
+                        transform: scale(1) translateY(0);
+                    }
+                    .feishu-modal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                    }
+                    .feishu-modal-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .feishu-modal-icon {
+                        width: 28px;
+                        height: 28px;
+                        background: #3370ff;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .feishu-modal-icon svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .feishu-modal-header-text {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .feishu-modal-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .feishu-modal-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .feishu-modal-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .feishu-modal-body {
+                        padding: 24px 28px 28px;
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
+                    .feishu-modal-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .feishu-modal-subtitle {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    /* Tab 切换 */
+                    .feishu-tabs {
+                        display: flex;
+                        gap: 8px;
+                        margin-bottom: 24px;
+                    }
+                    .feishu-tab {
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        padding: 10px 16px;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #666;
+                        background: #f5f5f5;
+                        border: none;
+                    }
+                    .feishu-tab svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .feishu-tab:hover {
+                        background: #eeeeee;
+                        color: #333;
+                    }
+                    .feishu-tab.active {
+                        background: #eaf0ff;
+                        color: #3370ff;
+                    }
+                    /* Tab 内容 */
+                    .feishu-tab-content {
+                        display: none;
+                        flex: 1;
+                        flex-direction: column;
+                        justify-content: center;
+                        min-height: 0;
+                    }
+                    .feishu-tab-content.active {
+                        display: flex;
+                    }
+                    /* 新建机器人 - QR 区域 */
+                    .feishu-qr-section {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                    }
+                    .feishu-qr-title {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .feishu-qr-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                        line-height: 1.5;
+                        max-width: 320px;
+                    }
+                    .feishu-qr-box {
+                        width: 160px;
+                        height: 160px;
+                        background: #f8f9fa;
+                        border-radius: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        border: 1px solid #e8e8e8;
+                    }
+                    .feishu-qr-placeholder {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    .feishu-qr-placeholder svg {
+                        width: 80px;
+                        height: 80px;
+                        color: #d0d0d0;
+                    }
+                    .feishu-qr-refresh {
+                        font-size: 13px;
+                        color: #3370ff;
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        padding: 6px 16px;
+                        border-radius: 6px;
+                        transition: background 0.2s;
+                    }
+                    .feishu-qr-refresh:hover {
+                        background: #eaf0ff;
+                    }
+                    /* 关联已有 - 表单 */
+                    .feishu-form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+                    }
+                    .feishu-form-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+                    .feishu-form-label {
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .feishu-required {
+                        color: #ef4444;
+                    }
+                    .feishu-form-input {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        color: #1a1a1a;
+                        background: #fafafa;
+                        transition: all 0.2s;
+                        outline: none;
+                        box-sizing: border-box;
+                    }
+                    .feishu-form-input:focus {
+                        border-color: #3370ff;
+                        background: #ffffff;
+                        box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.08);
+                    }
+                    .feishu-form-input::placeholder {
+                        color: #bbb;
+                    }
+                    .feishu-form-input-wrapper {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                    }
+                    .feishu-form-input-wrapper .feishu-form-input {
+                        padding-right: 40px;
+                    }
+                    .feishu-form-eye {
+                        position: absolute;
+                        right: 8px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        color: #999;
+                        border-radius: 4px;
+                        transition: all 0.2s;
+                    }
+                    .feishu-form-eye:hover {
+                        background: #f0f0f0;
+                        color: #666;
+                    }
+                    .feishu-form-eye svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .feishu-form-hint {
+                        font-size: 12px;
+                        color: #bbb;
+                        margin-top: 2px;
+                    }
+                    .feishu-save-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        width: 100%;
+                        padding: 12px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        margin-top: 8px;
+                    }
+                    .feishu-save-btn:hover {
+                        background: #2860e0;
+                    }
+                    .feishu-save-btn svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    /* Loading 状态 */
+                    .feishu-loading-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                        min-height: 0;
+                    }
+                    .feishu-loading-state.active {
+                        display: flex;
+                    }
+                    .feishu-spinner {
+                        width: 48px;
+                        height: 48px;
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+                    .feishu-spinner::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        border: 3px solid #e5e7eb;
+                        border-top-color: #3370ff;
+                        animation: feishu-spin 0.9s linear infinite;
+                    }
+                    @keyframes feishu-spin {
+                        to { transform: rotate(360deg); }
+                    }
+                    .feishu-loading-title {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .feishu-loading-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .feishu-progress-bar {
+                        width: 200px;
+                        height: 3px;
+                        background: #e5e7eb;
+                        border-radius: 2px;
+                        overflow: hidden;
+                    }
+                    .feishu-progress-fill {
+                        height: 100%;
+                        width: 0%;
+                        background: #3370ff;
+                        border-radius: 2px;
+                        transition: width 2.8s ease-out;
+                    }
+                    /* Success 状态 */
+                    .feishu-success-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                        min-height: 0;
+                    }
+                    .feishu-success-state.active {
+                        display: flex;
+                    }
+                    .feishu-success-icon {
+                        width: 56px;
+                        height: 56px;
+                        background: #22c55e;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        animation: feishu-success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    @keyframes feishu-success-pop {
+                        0% { transform: scale(0); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                    .feishu-success-icon svg {
+                        width: 28px;
+                        height: 28px;
+                        color: white;
+                    }
+                    .feishu-success-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .feishu-success-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 24px;
+                    }
+                    .feishu-success-btn {
+                        padding: 10px 32px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .feishu-success-btn:hover {
+                        background: #2860e0;
+                    }
+
+                    /* ==================== QQ 连接弹窗 ==================== */
+                    .qq-modal-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .qq-modal-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .qq-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 440px;
+                        max-width: 90vw;
+                        height: 550px;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .qq-modal-overlay.active .qq-modal {
+                        transform: scale(1) translateY(0);
+                    }
+                    .qq-modal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                        flex-shrink: 0;
+                    }
+                    .qq-modal-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .qq-modal-icon {
+                        width: 28px;
+                        height: 28px;
+                        background: #3370ff;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .qq-modal-icon svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .qq-modal-header-text {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .qq-modal-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .qq-modal-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .qq-modal-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .qq-modal-body {
+                        padding: 24px 28px 28px;
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
+                    .qq-modal-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .qq-modal-subtitle {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    /* Tab 切换 */
+                    .qq-tabs {
+                        display: flex;
+                        gap: 8px;
+                        margin-bottom: 20px;
+                    }
+                    .qq-tab {
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        padding: 10px 16px;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #666;
+                        background: #f5f5f5;
+                        border: none;
+                    }
+                    .qq-tab svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .qq-tab:hover {
+                        background: #eeeeee;
+                        color: #333;
+                    }
+                    .qq-tab.active {
+                        background: #eaf0ff;
+                        color: #3370ff;
+                    }
+                    /* Tab 内容 */
+                    .qq-tab-content {
+                        display: none;
+                        flex: 1;
+                        flex-direction: column;
+                        justify-content: center;
+                        min-height: 0;
+                    }
+                    .qq-tab-content.active {
+                        display: flex;
+                    }
+                    /* 新建机器人 - QR 区域 */
+                    .qq-qr-section {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                    }
+                    .qq-qr-title {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .qq-qr-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                        line-height: 1.5;
+                        max-width: 320px;
+                    }
+                    .qq-qr-box {
+                        width: 160px;
+                        height: 160px;
+                        background: #f8f9fa;
+                        border-radius: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        border: 1px solid #e8e8e8;
+                    }
+                    .qq-qr-placeholder {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    .qq-qr-placeholder svg {
+                        width: 80px;
+                        height: 80px;
+                        color: #d0d0d0;
+                    }
+                    .qq-qr-refresh {
+                        font-size: 13px;
+                        color: #3370ff;
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        padding: 6px 16px;
+                        border-radius: 6px;
+                        transition: background 0.2s;
+                    }
+                    .qq-qr-refresh:hover {
+                        background: #eaf0ff;
+                    }
+                    /* 关联已有 - 表单 */
+                    .qq-form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                    }
+                    .qq-form-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+                    .qq-form-label {
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .qq-required {
+                        color: #ef4444;
+                    }
+                    .qq-form-input {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        color: #1a1a1a;
+                        background: #fafafa;
+                        transition: all 0.2s;
+                        outline: none;
+                        box-sizing: border-box;
+                    }
+                    .qq-form-input:focus {
+                        border-color: #3370ff;
+                        background: #ffffff;
+                        box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.08);
+                    }
+                    .qq-form-input::placeholder {
+                        color: #bbb;
+                    }
+                    .qq-form-input-wrapper {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                    }
+                    .qq-form-input-wrapper .qq-form-input {
+                        padding-right: 40px;
+                    }
+                    .qq-form-eye {
+                        position: absolute;
+                        right: 8px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        color: #999;
+                        border-radius: 4px;
+                        transition: all 0.2s;
+                    }
+                    .qq-form-eye:hover {
+                        background: #f0f0f0;
+                        color: #666;
+                    }
+                    .qq-form-eye svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .qq-form-hint {
+                        font-size: 12px;
+                        color: #bbb;
+                        margin-top: 2px;
+                    }
+                    .qq-save-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        width: 100%;
+                        padding: 12px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        margin-top: 8px;
+                    }
+                    .qq-save-btn:hover {
+                        background: #2860e0;
+                    }
+                    .qq-save-btn svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    /* Loading 状态 */
+                    .qq-loading-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                        min-height: 0;
+                    }
+                    .qq-loading-state.active {
+                        display: flex;
+                    }
+                    .qq-spinner {
+                        width: 48px;
+                        height: 48px;
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+                    .qq-spinner::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        border: 3px solid #e5e7eb;
+                        border-top-color: #3370ff;
+                        animation: qq-spin 0.9s linear infinite;
+                    }
+                    @keyframes qq-spin {
+                        to { transform: rotate(360deg); }
+                    }
+                    .qq-loading-title {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .qq-loading-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .qq-progress-bar {
+                        width: 200px;
+                        height: 3px;
+                        background: #e5e7eb;
+                        border-radius: 2px;
+                        overflow: hidden;
+                    }
+                    .qq-progress-fill {
+                        height: 100%;
+                        width: 0%;
+                        background: #3370ff;
+                        border-radius: 2px;
+                        transition: width 2.8s ease-out;
+                    }
+                    /* Success 状态 */
+                    .qq-success-state {
+                        display: none;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                        min-height: 0;
+                    }
+                    .qq-success-state.active {
+                        display: flex;
+                    }
+                    .qq-success-icon {
+                        width: 56px;
+                        height: 56px;
+                        background: #22c55e;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        animation: qq-success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    @keyframes qq-success-pop {
+                        0% { transform: scale(0); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                    .qq-success-icon svg {
+                        width: 28px;
+                        height: 28px;
+                        color: white;
+                    }
+                    .qq-success-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .qq-success-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 24px;
+                    }
+                    .qq-success-btn {
+                        padding: 10px 32px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .qq-success-btn:hover {
+                        background: #2860e0;
+                    }
+
+                    /* ==================== 钉钉连接弹窗 ==================== */
+                    .dingtalk-modal-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .dingtalk-modal-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .dingtalk-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 440px;
+                        max-width: 90vw;
+                        height: 600px;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .dingtalk-modal-overlay.active .dingtalk-modal {
+                        transform: scale(1) translateY(0);
+                    }
+                    .dingtalk-modal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                        flex-shrink: 0;
+                    }
+                    .dingtalk-modal-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .dingtalk-modal-icon {
+                        width: 28px;
+                        height: 28px;
+                        background: #3370ff;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .dingtalk-modal-icon svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .dingtalk-modal-header-text {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .dingtalk-modal-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .dingtalk-modal-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .dingtalk-modal-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .dingtalk-modal-body {
+                        padding: 24px 28px 28px;
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
+                    .dingtalk-modal-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .dingtalk-modal-subtitle {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .dingtalk-state-content {
+                        display: none;
+                        flex: 1;
+                        flex-direction: column;
+                        min-height: 0;
+                    }
+                    .dingtalk-state-content.active {
+                        display: flex;
+                    }
+                    .dingtalk-guide {
+                        background: #f8f9fa;
+                        border-radius: 12px;
+                        padding: 16px 20px;
+                        margin-bottom: 20px;
+                    }
+                    .dingtalk-guide-title {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .dingtalk-guide-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 10px;
+                    }
+                    .dingtalk-guide-list {
+                        margin: 0;
+                        padding-left: 16px;
+                        font-size: 13px;
+                        color: #666;
+                        line-height: 1.8;
+                    }
+                    .dingtalk-guide-list li {
+                        margin: 0;
+                    }
+                    .dingtalk-form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                    }
+                    .dingtalk-form-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+                    .dingtalk-form-label {
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .dingtalk-required {
+                        color: #ef4444;
+                    }
+                    .dingtalk-form-input {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        color: #1a1a1a;
+                        background: #fafafa;
+                        transition: all 0.2s;
+                        outline: none;
+                        box-sizing: border-box;
+                    }
+                    .dingtalk-form-input:focus {
+                        border-color: #3370ff;
+                        background: #ffffff;
+                        box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.08);
+                    }
+                    .dingtalk-form-input::placeholder {
+                        color: #bbb;
+                    }
+                    .dingtalk-form-input-wrapper {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                    }
+                    .dingtalk-form-input-wrapper .dingtalk-form-input {
+                        padding-right: 40px;
+                    }
+                    .dingtalk-form-eye {
+                        position: absolute;
+                        right: 8px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        color: #999;
+                        border-radius: 4px;
+                        transition: all 0.2s;
+                    }
+                    .dingtalk-form-eye:hover {
+                        background: #f0f0f0;
+                        color: #666;
+                    }
+                    .dingtalk-form-eye svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .dingtalk-modal-footer {
+                        display: flex;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-top: auto;
+                        padding-top: 20px;
+                    }
+                    .dingtalk-btn-verify {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 5px;
+                        padding: 10px 18px;
+                        background: #f5f5f5;
+                        color: #666;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .dingtalk-btn-verify:hover {
+                        background: #eeeeee;
+                        color: #333;
+                    }
+                    .dingtalk-btn-verify svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .dingtalk-btn-save {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 5px;
+                        padding: 10px 18px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .dingtalk-btn-save:hover {
+                        background: #2860e0;
+                    }
+                    .dingtalk-btn-save svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .dingtalk-loading-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                    }
+                    .dingtalk-spinner {
+                        width: 48px;
+                        height: 48px;
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+                    .dingtalk-spinner::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        border: 3px solid #e5e7eb;
+                        border-top-color: #3370ff;
+                        animation: dingtalk-spin 0.9s linear infinite;
+                    }
+                    @keyframes dingtalk-spin {
+                        to { transform: rotate(360deg); }
+                    }
+                    .dingtalk-loading-title {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .dingtalk-loading-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .dingtalk-progress-bar {
+                        width: 200px;
+                        height: 3px;
+                        background: #e5e7eb;
+                        border-radius: 2px;
+                        overflow: hidden;
+                    }
+                    .dingtalk-progress-fill {
+                        height: 100%;
+                        width: 0%;
+                        background: #3370ff;
+                        border-radius: 2px;
+                        transition: width 2.8s ease-out;
+                    }
+                    .dingtalk-success-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                    }
+                    .dingtalk-success-icon {
+                        width: 56px;
+                        height: 56px;
+                        background: #22c55e;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        animation: dingtalk-success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    @keyframes dingtalk-success-pop {
+                        0% { transform: scale(0); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                    .dingtalk-success-icon svg {
+                        width: 28px;
+                        height: 28px;
+                        color: white;
+                    }
+                    .dingtalk-success-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .dingtalk-success-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 24px;
+                    }
+                    .dingtalk-success-btn {
+                        padding: 10px 32px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .dingtalk-success-btn:hover {
+                        background: #2860e0;
+                    }
+
+                    /* ==================== WeCom 连接弹窗 ==================== */
+                    .wecom-modal-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .wecom-modal-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .wecom-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 440px;
+                        max-width: 90vw;
+                        height: 600px;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .wecom-modal-overlay.active .wecom-modal {
+                        transform: scale(1) translateY(0);
+                    }
+                    .wecom-modal-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                        flex-shrink: 0;
+                    }
+                    .wecom-modal-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .wecom-modal-icon {
+                        width: 28px;
+                        height: 28px;
+                        background: #2aae67;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .wecom-modal-icon svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .wecom-modal-header-text {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .wecom-modal-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .wecom-modal-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .wecom-modal-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .wecom-modal-body {
+                        padding: 24px 28px 28px;
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                        overflow: hidden;
+                    }
+                    .wecom-modal-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .wecom-modal-subtitle {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .wecom-state-content {
+                        display: none;
+                        flex: 1;
+                        flex-direction: column;
+                        min-height: 0;
+                    }
+                    .wecom-state-content.active {
+                        display: flex;
+                    }
+                    .wecom-guide {
+                        background: #f8f9fa;
+                        border-radius: 12px;
+                        padding: 16px 20px;
+                        margin-bottom: 20px;
+                    }
+                    .wecom-guide-title {
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 4px;
+                    }
+                    .wecom-guide-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 10px;
+                    }
+                    .wecom-guide-list {
+                        margin: 0;
+                        padding-left: 16px;
+                        font-size: 13px;
+                        color: #666;
+                        line-height: 1.8;
+                    }
+                    .wecom-guide-list li {
+                        margin: 0;
+                    }
+                    .wecom-form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                    }
+                    .wecom-form-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+                    .wecom-form-label {
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                    }
+                    .wecom-required {
+                        color: #ef4444;
+                    }
+                    .wecom-form-input {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        color: #1a1a1a;
+                        background: #fafafa;
+                        transition: all 0.2s;
+                        outline: none;
+                        box-sizing: border-box;
+                    }
+                    .wecom-form-input:focus {
+                        border-color: #2aae67;
+                        background: #ffffff;
+                        box-shadow: 0 0 0 3px rgba(42, 174, 103, 0.08);
+                    }
+                    .wecom-form-input::placeholder {
+                        color: #bbb;
+                    }
+                    .wecom-form-input-wrapper {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                    }
+                    .wecom-form-input-wrapper .wecom-form-input {
+                        padding-right: 40px;
+                    }
+                    .wecom-form-eye {
+                        position: absolute;
+                        right: 8px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        color: #999;
+                        border-radius: 4px;
+                        transition: all 0.2s;
+                    }
+                    .wecom-form-eye:hover {
+                        background: #f0f0f0;
+                        color: #666;
+                    }
+                    .wecom-form-eye svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .wecom-modal-footer {
+                        display: flex;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-top: auto;
+                        padding-top: 20px;
+                    }
+                    .wecom-btn-verify {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 5px;
+                        padding: 10px 18px;
+                        background: #f5f5f5;
+                        color: #666;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .wecom-btn-verify:hover {
+                        background: #eeeeee;
+                        color: #333;
+                    }
+                    .wecom-btn-verify svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .wecom-btn-save {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 5px;
+                        padding: 10px 18px;
+                        background: #2aae67;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .wecom-btn-save:hover {
+                        background: #249658;
+                    }
+                    .wecom-btn-save svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                    .wecom-loading-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                    }
+                    .wecom-spinner {
+                        width: 48px;
+                        height: 48px;
+                        position: relative;
+                        margin-bottom: 20px;
+                    }
+                    .wecom-spinner::before {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        border-radius: 50%;
+                        border: 3px solid #e5e7eb;
+                        border-top-color: #2aae67;
+                        animation: wecom-spin 0.9s linear infinite;
+                    }
+                    @keyframes wecom-spin {
+                        to { transform: rotate(360deg); }
+                    }
+                    .wecom-loading-title {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .wecom-loading-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 20px;
+                    }
+                    .wecom-progress-bar {
+                        width: 200px;
+                        height: 3px;
+                        background: #e5e7eb;
+                        border-radius: 2px;
+                        overflow: hidden;
+                    }
+                    .wecom-progress-fill {
+                        height: 100%;
+                        width: 0%;
+                        background: #2aae67;
+                        border-radius: 2px;
+                        transition: width 2.8s ease-out;
+                    }
+                    .wecom-success-wrap {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex: 1;
+                        text-align: center;
+                    }
+                    .wecom-success-icon {
+                        width: 56px;
+                        height: 56px;
+                        background: #22c55e;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 16px;
+                        animation: wecom-success-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    @keyframes wecom-success-pop {
+                        0% { transform: scale(0); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                    }
+                    .wecom-success-icon svg {
+                        width: 28px;
+                        height: 28px;
+                        color: white;
+                    }
+                    .wecom-success-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        margin-bottom: 6px;
+                    }
+                    .wecom-success-desc {
+                        font-size: 13px;
+                        color: #999;
+                        margin-bottom: 24px;
+                    }
+                    .wecom-success-btn {
+                        padding: 10px 32px;
+                        background: #2aae67;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                    }
+                    .wecom-success-btn:hover {
+                        background: #249658;
                     }
                 </style>
 
@@ -2519,7 +4540,7 @@
                                     </svg>
                                     添加账号
                                 </button>
-                                <button class="configured-btn">
+                                <button class="configured-btn" onclick="toggleManageMode('configuredAccount1')">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
@@ -2528,20 +4549,59 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="configured-account">
+                        <div class="configured-account" id="configuredAccount1">
                             <span class="account-id">ad0d9f778c63-im-bot</span>
                             <div class="account-agent">
                                 <span class="account-agent-label">绑定 Agent</span>
-                                <div class="account-agent-select">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <path d="M12 6v6l4 2"/>
-                                    </svg>
-                                    Main Agent
+                                <div class="account-agent-select" onclick="toggleAgentDropdown(this)">
+                                    <img src="agent Avatar/AI专家.png" class="agent-avatar" alt="AI专家"/>
+                                    <span class="agent-select-text">AI专家</span>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;">
                                         <polyline points="6 9 12 15 18 9"/>
                                     </svg>
+                                    <div class="account-agent-dropdown">
+                                        <div class="account-agent-option" onclick="selectAgent(this, 'AI专家', 'agent Avatar/AI专家.png')">
+                                            <img src="agent Avatar/AI专家.png" class="agent-avatar" alt="AI专家"/>
+                                            AI专家
+                                        </div>
+                                        <div class="account-agent-option" onclick="selectAgent(this, 'AI樱桃助手', 'agent Avatar/AI樱桃助手.png')">
+                                            <img src="agent Avatar/AI樱桃助手.png" class="agent-avatar" alt="AI樱桃助手"/>
+                                            AI樱桃助手
+                                        </div>
+                                        <div class="account-agent-option" onclick="selectAgent(this, '超能开发官', 'agent Avatar/超能开发官.png')">
+                                            <img src="agent Avatar/超能开发官.png" class="agent-avatar" alt="超能开发官"/>
+                                            超能开发官
+                                        </div>
+                                        <div class="account-agent-option" onclick="selectAgent(this, '股票分析助手', 'agent Avatar/股票分析助手.png')">
+                                            <img src="agent Avatar/股票分析助手.png" class="agent-avatar" alt="股票分析助手"/>
+                                            股票分析助手
+                                        </div>
+                                        <div class="account-agent-option" onclick="selectAgent(this, '论文研读助手', 'agent Avatar/论文研读助手.png')">
+                                            <img src="agent Avatar/论文研读助手.png" class="agent-avatar" alt="论文研读助手"/>
+                                            论文研读助手
+                                        </div>
+                                        <div class="account-agent-option" onclick="selectAgent(this, '知识体系构建师', 'agent Avatar/知识体系构建师.png')">
+                                            <img src="agent Avatar/知识体系构建师.png" class="agent-avatar" alt="知识体系构建师"/>
+                                            知识体系构建师
+                                        </div>
+                                    </div>
                                 </div>
+                            </div>
+                            <div class="account-actions" id="accountActions1">
+                                <button class="account-action-btn edit" onclick="editAccount('configuredAccount1')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                    编辑
+                                </button>
+                                <button class="account-action-btn delete" onclick="deleteAccount('configuredAccount1')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                    删除
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -2551,7 +4611,7 @@
                 <div class="channel-section">
                     <h2 class="channel-section-title">支持的频道</h2>
                     <div class="supported-grid">
-                        <div class="supported-card">
+                        <div class="supported-card wechat-card">
                             <div class="supported-icon wechat">
                                 <svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px;">
                                     <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
@@ -2596,48 +4656,7 @@
                             </div>
                             <button class="connect-btn">连接</button>
                         </div>
-                        <div class="supported-card">
-                            <div class="supported-icon telegram">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                                </svg>
-                            </div>
-                            <div class="supported-info">
-                                <div class="supported-name-row">
-                                    <span class="supported-name">Telegram</span>
-                                </div>
-                                <div class="supported-desc">使用 @BotFather 提供的机器人令牌连接 Telegram</div>
-                            </div>
-                            <button class="connect-btn">连接</button>
-                        </div>
-                        <div class="supported-card">
-                            <div class="supported-icon discord">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/>
-                                </svg>
-                            </div>
-                            <div class="supported-info">
-                                <div class="supported-name-row">
-                                    <span class="supported-name">Discord</span>
-                                </div>
-                                <div class="supported-desc">使用开发者门户提供的机器人令牌连接 Discord</div>
-                            </div>
-                            <button class="connect-btn">连接</button>
-                        </div>
-                        <div class="supported-card">
-                            <div class="supported-icon whatsapp">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                                </svg>
-                            </div>
-                            <div class="supported-info">
-                                <div class="supported-name-row">
-                                    <span class="supported-name">WhatsApp</span>
-                                </div>
-                                <div class="supported-desc">通过扫描二维码连接 WhatsApp（无需手机号）</div>
-                            </div>
-                            <button class="connect-btn">连接</button>
-                        </div>
+
                         <div class="supported-card">
                             <div class="supported-icon dingtalk">
                                 <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
@@ -2671,6 +4690,519 @@
                     </div>
                 </div>
             </main>
+        </div>
+    </div>
+
+    <!-- Feishu 连接弹窗 -->
+    <div class="feishu-modal-overlay" id="feishuModal">
+        <div class="feishu-modal">
+            <div class="feishu-modal-header">
+                <div class="feishu-modal-header-left">
+                    <div class="feishu-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <span class="feishu-modal-header-text">Feishu / Lark</span>
+                </div>
+                <button class="feishu-modal-close" onclick="closeFeishuModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="feishu-modal-body">
+                <div class="feishu-modal-title">配置 Feishu / Lark</div>
+                <div class="feishu-modal-subtitle">扫码创建新的飞书机器人，并自动接入当前渠道。</div>
+
+                <!-- Tab 切换 -->
+                <div class="feishu-tabs">
+                    <div class="feishu-tab active" id="feishuTabNew" onclick="switchFeishuTab('new')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        新建机器人
+                    </div>
+                    <div class="feishu-tab" id="feishuTabExisting" onclick="switchFeishuTab('existing')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        关联已有
+                    </div>
+                </div>
+
+                <!-- 新建机器人页面 -->
+                <div class="feishu-tab-content active" id="feishuContentNew">
+                    <div class="feishu-qr-section">
+                        <div class="feishu-qr-title">请使用飞书扫码创建机器人</div>
+                        <div class="feishu-qr-desc">通过官方飞书流程创建新的飞书机器人，并在完成后自动与 Flowy 配置。</div>
+                        <div class="feishu-qr-box">
+                            <div class="feishu-qr-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <button class="feishu-qr-refresh" onclick="regenerateFeishuQR()">重新生成二维码</button>
+                    </div>
+                </div>
+
+                <!-- 关联已有页面 -->
+                <div class="feishu-tab-content" id="feishuContentExisting">
+                    <div class="feishu-form">
+                        <div class="feishu-form-item">
+                            <label class="feishu-form-label">
+                                应用 ID (App ID) <span class="feishu-required">*</span>
+                            </label>
+                            <input type="text" class="feishu-form-input" placeholder="CLI_XXXXXX" id="feishuAppId">
+                            <div class="feishu-form-hint">环境变量：FEISHU_APP_ID</div>
+                        </div>
+                        <div class="feishu-form-item">
+                            <label class="feishu-form-label">
+                                应用密钥 (App Secret) <span class="feishu-required">*</span>
+                            </label>
+                            <div class="feishu-form-input-wrapper">
+                                <input type="password" class="feishu-form-input" placeholder="您的应用密钥" id="feishuAppSecret">
+                                <button class="feishu-form-eye" onclick="toggleFeishuSecret()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="feishuEyeIcon">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="feishu-form-hint">环境变量：FEISHU_APP_SECRET</div>
+                        </div>
+                        <button class="feishu-save-btn" onclick="saveFeishuConnect()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            保存并连接
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading 状态 -->
+                <div class="feishu-loading-state" id="feishuStateLoading">
+                    <div class="feishu-spinner"></div>
+                    <div class="feishu-loading-title">正在连接...</div>
+                    <div class="feishu-loading-desc">请稍候，正在完成飞书连接</div>
+                    <div class="feishu-progress-bar">
+                        <div class="feishu-progress-fill" id="feishuProgressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Success 状态 -->
+                <div class="feishu-success-state" id="feishuStateSuccess">
+                    <div class="feishu-success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="feishu-success-title">连接成功！</div>
+                    <div class="feishu-success-desc">飞书已成功连接到 FlowyAIPC</div>
+                    <button class="feishu-success-btn" onclick="closeFeishuModal()">完成</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WeCom 连接弹窗 -->
+    <div class="wecom-modal-overlay" id="wecomModal">
+        <div class="wecom-modal">
+            <div class="wecom-modal-header">
+                <div class="wecom-modal-header-left">
+                    <div class="wecom-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                    </div>
+                    <span class="wecom-modal-header-text">WeCom</span>
+                </div>
+                <button class="wecom-modal-close" onclick="closeWecomModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="wecom-modal-body">
+                <div class="wecom-modal-title">配置 WeCom</div>
+                <div class="wecom-modal-subtitle">通过插件连接企业微信机器人</div>
+
+                <!-- 配置页 -->
+                <div class="wecom-state-content active" id="wecomStateConfig">
+                    <div class="wecom-guide">
+                        <div class="wecom-guide-title">如何连接</div>
+                        <div class="wecom-guide-desc">通过插件连接企业微信机器人</div>
+                        <ol class="wecom-guide-list">
+                            <li>先在 OpenClaw 安装并启用 wecom 插件</li>
+                            <li>在企业微信管理后台创建应用并获取凭证</li>
+                            <li>填写 Corp ID 和 Secret</li>
+                        </ol>
+                    </div>
+                    <div class="wecom-form">
+                        <div class="wecom-form-item">
+                            <label class="wecom-form-label">
+                                Corp ID <span class="wecom-required">*</span>
+                            </label>
+                            <input type="text" class="wecom-form-input" placeholder="wwxxxxxxxxxxxxxxxx" id="wecomCorpId">
+                        </div>
+                        <div class="wecom-form-item">
+                            <label class="wecom-form-label">
+                                Secret <span class="wecom-required">*</span>
+                            </label>
+                            <div class="wecom-form-input-wrapper">
+                                <input type="password" class="wecom-form-input" placeholder="您的应用密钥" id="wecomSecret">
+                                <button class="wecom-form-eye" onclick="toggleWecomSecret()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="wecomEyeIcon">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wecom-modal-footer">
+                        <button class="wecom-btn-verify" onclick="verifyWecomConfig()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            验证配置
+                        </button>
+                        <button class="wecom-btn-save" onclick="saveWecomConnect()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            保存并连接
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading 状态 -->
+                <div class="wecom-state-content" id="wecomStateLoading">
+                    <div class="wecom-loading-wrap">
+                        <div class="wecom-spinner"></div>
+                        <div class="wecom-loading-title">正在连接...</div>
+                        <div class="wecom-loading-desc">请稍候，正在完成 WeCom 连接</div>
+                        <div class="wecom-progress-bar">
+                            <div class="wecom-progress-fill" id="wecomProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success 状态 -->
+                <div class="wecom-state-content" id="wecomStateSuccess">
+                    <div class="wecom-success-wrap">
+                        <div class="wecom-success-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="wecom-success-title">连接成功！</div>
+                        <div class="wecom-success-desc">WeCom 已成功连接到 FlowyAIPC</div>
+                        <button class="wecom-success-btn" onclick="closeWecomModal()">完成</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QQ 连接弹窗 -->
+    <div class="qq-modal-overlay" id="qqModal">
+        <div class="qq-modal">
+            <div class="qq-modal-header">
+                <div class="qq-modal-header-left">
+                    <div class="qq-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;">
+                            <path d="M12.003 2c-2.265 0-6.29 1.364-6.29 7.325v1.195S3.55 14.96 3.55 17.474c0 .665.17 1.025.281 1.025.114 0 .902-.484 1.748-2.072 0 0-.18 2.197 1.904 3.967 0 0-1.77.495-1.77 1.182 0 .686 4.078.43 6.29.43 2.21 0 6.287.257 6.287-.43 0-.687-1.768-1.182-1.768-1.182 2.085-1.77 1.905-3.967 1.905-3.967.845 1.588 1.634 2.072 1.746 2.072.111 0 .283-.36.283-1.025 0-2.514-2.166-6.954-2.166-6.954V9.325C18.29 3.364 14.268 2 12.003 2z"/>
+                        </svg>
+                    </div>
+                    <span class="qq-modal-header-text">QQ Bot</span>
+                </div>
+                <button class="qq-modal-close" onclick="closeQQModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="qq-modal-body">
+                <div class="qq-modal-title">配置 QQ Bot</div>
+                <div class="qq-modal-subtitle">通过 OpenClaw 内置频道连接 QQ 机器人</div>
+
+                <!-- Tab 切换 -->
+                <div class="qq-tabs">
+                    <div class="qq-tab active" id="qqTabNew" onclick="switchQQTab('new')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        新建机器人
+                    </div>
+                    <div class="qq-tab" id="qqTabExisting" onclick="switchQQTab('existing')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        关联已有
+                    </div>
+                </div>
+
+                <!-- 新建机器人页面 -->
+                <div class="qq-tab-content active" id="qqContentNew">
+                    <div class="qq-qr-section">
+                        <div class="qq-qr-title">请使用 QQ 扫码创建机器人</div>
+                        <div class="qq-qr-desc">通过官方 QQ 流程创建新的 QQ 机器人，并在完成后自动与 Flowy 配置。</div>
+                        <div class="qq-qr-box">
+                            <div class="qq-qr-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <button class="qq-qr-refresh" onclick="regenerateQQQR()">重新生成二维码</button>
+                    </div>
+                </div>
+
+                <!-- 关联已有页面 -->
+                <div class="qq-tab-content" id="qqContentExisting">
+                    <div class="qq-form">
+                        <div class="qq-form-item">
+                            <label class="qq-form-label">
+                                App ID <span class="qq-required">*</span>
+                            </label>
+                            <input type="text" class="qq-form-input" placeholder="您的 QQ 机器人 App ID" id="qqAppId">
+                            <div class="qq-form-hint">环境变量：QQ_APP_ID</div>
+                        </div>
+                        <div class="qq-form-item">
+                            <label class="qq-form-label">
+                                Client Secret <span class="qq-required">*</span>
+                            </label>
+                            <div class="qq-form-input-wrapper">
+                                <input type="password" class="qq-form-input" placeholder="您的 QQ 机器人 Client Secret" id="qqClientSecret">
+                                <button class="qq-form-eye" onclick="toggleQQSecret()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="qqEyeIcon">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="qq-form-hint">环境变量：QQ_APP_SECRET</div>
+                        </div>
+                        <button class="qq-save-btn" onclick="saveQQConnect()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            保存并连接
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading 状态 -->
+                <div class="qq-loading-state" id="qqStateLoading">
+                    <div class="qq-spinner"></div>
+                    <div class="qq-loading-title">正在连接...</div>
+                    <div class="qq-loading-desc">请稍候，正在完成 QQ 连接</div>
+                    <div class="qq-progress-bar">
+                        <div class="qq-progress-fill" id="qqProgressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Success 状态 -->
+                <div class="qq-success-state" id="qqStateSuccess">
+                    <div class="qq-success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="qq-success-title">连接成功！</div>
+                    <div class="qq-success-desc">QQ 机器人已成功连接到 FlowyAIPC</div>
+                    <button class="qq-success-btn" onclick="closeQQModal()">完成</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 钉钉连接弹窗 -->
+    <div class="dingtalk-modal-overlay" id="dingtalkModal">
+        <div class="dingtalk-modal">
+            <div class="dingtalk-modal-header">
+                <div class="dingtalk-modal-header-left">
+                    <div class="dingtalk-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;">
+                            <path d="M12.146 2.846c-.462-.068-.893.053-1.22.337-.326.284-.49.68-.46 1.08.03.4.25.77.61 1.01.36.24.81.32 1.24.22.43-.1.79-.36 1-.73.21-.37.25-.8.11-1.2-.14-.4-.44-.71-.84-.85-.15-.05-.3-.08-.44-.07zm-3.5 2.5c-.3-.04-.58.04-.82.22-.24.18-.4.44-.44.73-.04.29.04.58.22.82.18.24.44.4.73.44.29.04.58-.04.82-.22.24-.18.4-.44.44-.73.04-.29-.04-.58-.22-.82-.18-.24-.44-.4-.73-.44zm7 0c-.3-.04-.58.04-.82.22-.24.18-.4.44-.44.73-.04.29.04.58.22.82.18.24.44.4.73.44.29.04.58-.04.82-.22.24-.18.4-.44.44-.73.04-.29-.04-.58-.22-.82-.18-.24-.44-.4-.73-.44zm-8.5 4c-.2-.03-.39.03-.55.15-.16.12-.27.3-.3.5-.03.2.03.39.15.55.12.16.3.27.5.3.2.03.39-.03.55-.15.16-.12.27-.3.3-.5.03-.2-.03-.39-.15-.55-.12-.16-.3-.27-.5-.3zm10 0c-.2-.03-.39.03-.55.15-.16.12-.27.3-.3.5-.03.2.03.39.15.55.12.16.3.27.5.3.2.03.39-.03.55-.15.16-.12.27-.3.3-.5.03-.2-.03-.39-.15-.55-.12-.16-.3-.27-.5-.3zm-9 3.5c-.15-.02-.29.02-.41.11-.12.09-.2.22-.22.37-.02.15.02.29.11.41.09.12.22.2.37.22.15.02.29-.02.41-.11.12-.09.2-.22.22-.37.02-.15-.02-.29-.11-.41-.09-.12-.22-.2-.37-.22zm8 0c-.15-.02-.29.02-.41.11-.12.09-.2.22-.22.37-.02.15.02.29.11.41.09.12.22.2.37.22.15.02.29-.02.41-.11.12-.09.2-.22.22-.37.02-.15-.02-.29-.11-.41-.09-.12-.22-.2-.37-.22zM12 15.5c-2.5 0-4.5 1.5-4.5 3.5s2 3.5 4.5 3.5 4.5-1.5 4.5-3.5-2-3.5-4.5-3.5zm-6.5 1c-.1-.01-.19.01-.27.07-.08.06-.14.14-.15.24-.01.1.01.19.07.27.06.08.14.14.24.15.1.01.19-.01.27-.07.08-.06.14-.14.15-.24.01-.1-.01-.19-.07-.27-.06-.08-.14-.14-.24-.15zm13 0c-.1-.01-.19.01-.27.07-.08.06-.14.14-.15.24-.01.1.01.19.07.27.06.08.14.14.24.15.1.01.19-.01.27-.07.08-.06.14-.14.15-.24.01-.1-.01-.19-.07-.27-.06-.08-.14-.14-.24-.15z"/>
+                        </svg>
+                    </div>
+                    <span class="dingtalk-modal-header-text">钉钉</span>
+                </div>
+                <button class="dingtalk-modal-close" onclick="closeDingtalkModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="dingtalk-modal-body">
+                <div class="dingtalk-modal-title">配置 钉钉</div>
+                <div class="dingtalk-modal-subtitle">通过 OpenClaw 渠道插件连接钉钉（Stream 模式）</div>
+
+                <!-- 配置页 -->
+                <div class="dingtalk-state-content active" id="dingtalkStateConfig">
+                    <div class="dingtalk-guide">
+                        <div class="dingtalk-guide-title">如何连接</div>
+                        <div class="dingtalk-guide-desc">通过 OpenClaw 渠道插件连接钉钉（Stream 模式）</div>
+                        <ol class="dingtalk-guide-list">
+                            <li>先在 OpenClaw 安装并启用 dingtalk 插件</li>
+                            <li>在钉钉开发者后台创建企业内部应用并开启 Stream 模式</li>
+                            <li>填写 Client ID (AppKey) 和 Client Secret (AppSecret)</li>
+                        </ol>
+                    </div>
+                    <div class="dingtalk-form">
+                        <div class="dingtalk-form-item">
+                            <label class="dingtalk-form-label">
+                                Client ID (AppKey) <span class="dingtalk-required">*</span>
+                            </label>
+                            <input type="text" class="dingtalk-form-input" placeholder="dingxxxxxx" id="dingtalkClientId">
+                        </div>
+                        <div class="dingtalk-form-item">
+                            <label class="dingtalk-form-label">
+                                Client Secret (AppSecret) <span class="dingtalk-required">*</span>
+                            </label>
+                            <div class="dingtalk-form-input-wrapper">
+                                <input type="password" class="dingtalk-form-input" placeholder="您的应用密钥" id="dingtalkClientSecret">
+                                <button class="dingtalk-form-eye" onclick="toggleDingtalkSecret()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="dingtalkEyeIcon">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dingtalk-modal-footer">
+                        <button class="dingtalk-btn-verify" onclick="verifyDingtalkConfig()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            验证配置
+                        </button>
+                        <button class="dingtalk-btn-save" onclick="saveDingtalkConnect()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            保存并连接
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading 状态 -->
+                <div class="dingtalk-state-content" id="dingtalkStateLoading">
+                    <div class="dingtalk-loading-wrap">
+                        <div class="dingtalk-spinner"></div>
+                        <div class="dingtalk-loading-title">正在连接...</div>
+                        <div class="dingtalk-loading-desc">请稍候，正在完成钉钉连接</div>
+                        <div class="dingtalk-progress-bar">
+                            <div class="dingtalk-progress-fill" id="dingtalkProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success 状态 -->
+                <div class="dingtalk-state-content" id="dingtalkStateSuccess">
+                    <div class="dingtalk-success-wrap">
+                        <div class="dingtalk-success-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="dingtalk-success-title">连接成功！</div>
+                        <div class="dingtalk-success-desc">钉钉已成功连接到 FlowyAIPC</div>
+                        <button class="dingtalk-success-btn" onclick="closeDingtalkModal()">完成</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WeChat 连接弹窗 -->
+    <div class="wechat-modal-overlay" id="wechatModal">
+        <div class="wechat-modal">
+            <div class="wechat-modal-header">
+                <div class="wechat-modal-header-left">
+                    <div class="wechat-modal-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                        </svg>
+                    </div>
+                    <span class="wechat-modal-header-text">WeChat</span>
+                </div>
+                <button class="wechat-modal-close" onclick="closeWechatModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="wechat-modal-body">
+                <!-- 状态1: 配置说明 -->
+                <div class="wechat-state active" id="wechatStateIntro">
+                    <div class="wechat-modal-title">配置 WeChat</div>
+                    <div class="wechat-modal-subtitle">通过腾讯官方 OpenClaw 插件扫码连接个人微信</div>
+                    <div class="wechat-modal-section-title">如何连接</div>
+                    <div class="wechat-steps">
+                        <ol>
+                            <li>点击生成二维码，FlowyAIPC 会在 OpenClaw 中安装并启用官方微信插件</li>
+                            <li>使用微信扫描下方二维码，并在手机上确认连接</li>
+                            <li>连接成功后，微信里会自动出现新的「微信 ClawBot」对话</li>
+                            <li>之后可再次通过扫码流程添加更多微信账号，或重新连接已有账号</li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- 状态2: 二维码 -->
+                <div class="wechat-qr-state" id="wechatStateQR">
+                    <div class="wechat-qr-box"></div>
+                    <div class="wechat-qr-hint">使用 WeChat 扫描此二维码</div>
+                    <button class="wechat-qr-refresh" onclick="regenerateQR()">刷新代码</button>
+                </div>
+                <!-- 状态3: 连接中 -->
+                <div class="wechat-loading-state" id="wechatStateLoading">
+                    <div class="wechat-spinner"></div>
+                    <div class="wechat-loading-title">正在连接...</div>
+                    <div class="wechat-loading-desc">请稍候，正在完成微信连接</div>
+                    <div class="wechat-progress-bar">
+                        <div class="wechat-progress-fill" id="wechatProgressFill"></div>
+                    </div>
+                </div>
+                <!-- 状态4: 连接成功 -->
+                <div class="wechat-success-state" id="wechatStateSuccess">
+                    <div class="wechat-success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="wechat-success-title">连接成功！</div>
+                    <div class="wechat-success-desc">微信已成功连接到 FlowyAIPC</div>
+                </div>
+            </div>
+            <div class="wechat-modal-footer" id="wechatModalFooter">
+                <button class="wechat-btn-primary" id="wechatActionBtn" onclick="onWechatAction()">生成二维码</button>
+            </div>
         </div>
     </div>
 
@@ -2721,16 +5253,18 @@
         const inputContainer = document.querySelector('.input-container');
         const inputEditor = document.querySelector('.input-editor');
         
-        inputContainer.addEventListener('click', function(e) {
-            // 如果点击的是工具栏按钮，不触发聚焦
-            if (e.target.closest('.input-toolbar') || e.target.closest('button')) {
-                return;
-            }
-            this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
-            if (inputEditor) {
-                inputEditor.focus();
-            }
-        });
+        if (inputContainer) {
+            inputContainer.addEventListener('click', function(e) {
+                // 如果点击的是工具栏按钮，不触发聚焦
+                if (e.target.closest('.input-toolbar') || e.target.closest('button')) {
+                    return;
+                }
+                this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                if (inputEditor) {
+                    inputEditor.focus();
+                }
+            });
+        }
 
         document.addEventListener('click', function(e) {
             if (!inputContainer.contains(e.target)) {
@@ -3398,6 +5932,893 @@
                 closeInstallModal();
             }
         });
+
+        // ==================== WeChat 连接弹窗逻辑 ====================
+        (function() {
+            const modal = document.getElementById('wechatModal');
+            const stateIntro = document.getElementById('wechatStateIntro');
+            const stateQR = document.getElementById('wechatStateQR');
+            const stateLoading = document.getElementById('wechatStateLoading');
+            const stateSuccess = document.getElementById('wechatStateSuccess');
+            const actionBtn = document.getElementById('wechatActionBtn');
+            const progressFill = document.getElementById('wechatProgressFill');
+            let currentState = 'intro'; // intro | qr | loading | success
+
+            // 打开弹窗
+            function openWechatModal() {
+                modal.classList.add('active');
+                resetModal();
+            }
+
+            // 关闭弹窗
+            window.closeWechatModal = function() {
+                modal.classList.remove('active');
+                setTimeout(resetModal, 300);
+            };
+
+            // 重置弹窗状态
+            function resetModal() {
+                currentState = 'intro';
+                stateIntro.classList.add('active');
+                stateQR.classList.remove('active');
+                stateLoading.classList.remove('active');
+                stateSuccess.classList.remove('active');
+                actionBtn.textContent = '生成二维码';
+                actionBtn.style.display = 'block';
+                progressFill.style.width = '0%';
+            }
+
+            // 切换状态
+            function switchState(state) {
+                currentState = state;
+                stateIntro.classList.toggle('active', state === 'intro');
+                stateQR.classList.toggle('active', state === 'qr');
+                stateLoading.classList.toggle('active', state === 'loading');
+                stateSuccess.classList.toggle('active', state === 'success');
+            }
+
+            // 按钮点击处理
+            window.onWechatAction = function() {
+                if (currentState === 'intro') {
+                    // 生成二维码
+                    switchState('qr');
+                    actionBtn.textContent = '刷新代码';
+                    // 5秒后自动进入连接中状态
+                    setTimeout(() => {
+                        if (currentState === 'qr') {
+                            startConnecting();
+                        }
+                    }, 5000);
+                } else if (currentState === 'qr') {
+                    // 刷新二维码（重新开始5秒倒计时）
+                    regenerateQR();
+                } else if (currentState === 'success') {
+                    // 完成，关闭弹窗
+                    closeWechatModal();
+                }
+            };
+
+            // 刷新二维码
+            window.regenerateQR = function() {
+                // 简单的视觉反馈：闪烁一下
+                const qrBox = document.querySelector('.wechat-qr-box');
+                qrBox.style.opacity = '0.5';
+                setTimeout(() => {
+                    qrBox.style.opacity = '1';
+                }, 200);
+                // 重新开始5秒倒计时
+                setTimeout(() => {
+                    if (currentState === 'qr') {
+                        startConnecting();
+                    }
+                }, 5000);
+            };
+
+            // 开始连接（loading状态）
+            function startConnecting() {
+                switchState('loading');
+                actionBtn.style.display = 'none';
+                // 启动进度条动画
+                setTimeout(() => {
+                    progressFill.style.width = '100%';
+                }, 100);
+                // 3秒后显示成功
+                setTimeout(() => {
+                    showSuccess();
+                }, 3000);
+            }
+
+            // 显示成功状态
+            function showSuccess() {
+                switchState('success');
+                actionBtn.textContent = '完成';
+                actionBtn.style.display = 'block';
+            }
+
+            // 点击微信卡片的连接按钮打开弹窗
+            const wechatCard = document.querySelector('.supported-card:has(.supported-icon.wechat)');
+            if (wechatCard) {
+                const connectBtn = wechatCard.querySelector('.connect-btn');
+                if (connectBtn) {
+                    connectBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openWechatModal();
+                    });
+                }
+                // 点击卡片本身也可以打开（可选）
+                wechatCard.addEventListener('click', function(e) {
+                    if (!e.target.closest('.connect-btn')) {
+                        openWechatModal();
+                    }
+                });
+            }
+
+            // 点击遮罩关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeWechatModal();
+                }
+            });
+        })();
+
+        // ==================== Feishu 连接弹窗逻辑 ====================
+        (function() {
+            const modal = document.getElementById('feishuModal');
+            const tabNew = document.getElementById('feishuTabNew');
+            const tabExisting = document.getElementById('feishuTabExisting');
+            const contentNew = document.getElementById('feishuContentNew');
+            const contentExisting = document.getElementById('feishuContentExisting');
+            const appSecretInput = document.getElementById('feishuAppSecret');
+            let secretVisible = false;
+
+            // 打开弹窗
+            function openFeishuModal() {
+                modal.classList.add('active');
+                resetFeishuModal();
+            }
+
+            // 关闭弹窗
+            window.closeFeishuModal = function() {
+                modal.classList.remove('active');
+            };
+
+            // 重置弹窗
+            function resetFeishuModal() {
+                const tabs = modal.querySelector('.feishu-tabs');
+                const contents = modal.querySelectorAll('.feishu-tab-content');
+                const loading = document.getElementById('feishuStateLoading');
+                const success = document.getElementById('feishuStateSuccess');
+                const subtitle = modal.querySelector('.feishu-modal-subtitle');
+                const progressFill = document.getElementById('feishuProgressFill');
+                const appIdInput = document.getElementById('feishuAppId');
+
+                switchFeishuTab('new');
+                secretVisible = false;
+                if (appSecretInput) {
+                    appSecretInput.type = 'password';
+                }
+                if (appIdInput) appIdInput.value = '';
+                if (appSecretInput) appSecretInput.value = '';
+                const eyeIcon = document.getElementById('feishuEyeIcon');
+                if (eyeIcon) {
+                    eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                }
+                // 重置 loading / success 状态
+                if (tabs) tabs.style.display = 'flex';
+                contents.forEach(c => c.style.display = '');
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = 'none';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '扫码创建新的飞书机器人，并自动接入当前渠道。';
+                if (progressFill) progressFill.style.width = '0%';
+            }
+
+            // 切换 Tab
+            window.switchFeishuTab = function(tab) {
+                if (tab === 'new') {
+                    tabNew.classList.add('active');
+                    tabExisting.classList.remove('active');
+                    contentNew.classList.add('active');
+                    contentExisting.classList.remove('active');
+                } else {
+                    tabNew.classList.remove('active');
+                    tabExisting.classList.add('active');
+                    contentNew.classList.remove('active');
+                    contentExisting.classList.add('active');
+                }
+            };
+
+            // 重新生成二维码
+            window.regenerateFeishuQR = function() {
+                const qrBox = document.querySelector('.feishu-qr-placeholder');
+                if (qrBox) {
+                    qrBox.style.opacity = '0.5';
+                    setTimeout(() => {
+                        qrBox.style.opacity = '1';
+                    }, 200);
+                }
+            };
+
+            // 切换密码显示
+            window.toggleFeishuSecret = function() {
+                if (!appSecretInput) return;
+                secretVisible = !secretVisible;
+                appSecretInput.type = secretVisible ? 'text' : 'password';
+                const eyeIcon = document.getElementById('feishuEyeIcon');
+                if (eyeIcon) {
+                    if (secretVisible) {
+                        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+                    } else {
+                        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                    }
+                }
+            };
+
+            // 保存并连接
+            window.saveFeishuConnect = function() {
+                const appId = document.getElementById('feishuAppId').value.trim();
+                const appSecret = document.getElementById('feishuAppSecret').value.trim();
+                if (!appId || !appSecret) {
+                    alert('请填写应用 ID 和应用密钥');
+                    return;
+                }
+                showFeishuLoading();
+            };
+
+            // 显示 Loading 状态
+            function showFeishuLoading() {
+                const tabs = modal.querySelector('.feishu-tabs');
+                const contents = modal.querySelectorAll('.feishu-tab-content');
+                const loading = document.getElementById('feishuStateLoading');
+                const success = document.getElementById('feishuStateSuccess');
+                const subtitle = modal.querySelector('.feishu-modal-subtitle');
+                const progressFill = document.getElementById('feishuProgressFill');
+
+                if (tabs) tabs.style.display = 'none';
+                contents.forEach(c => c.style.display = 'none');
+                if (success) success.classList.remove('active');
+                if (subtitle) subtitle.textContent = '正在连接飞书机器人...';
+
+                if (loading) {
+                    loading.classList.add('active');
+                    loading.style.display = 'flex';
+                }
+
+                // 启动进度条
+                setTimeout(() => {
+                    if (progressFill) progressFill.style.width = '100%';
+                }, 100);
+
+                // 3秒后显示成功
+                setTimeout(() => {
+                    showFeishuSuccess();
+                }, 3000);
+            }
+
+            // 显示 Success 状态
+            function showFeishuSuccess() {
+                const loading = document.getElementById('feishuStateLoading');
+                const success = document.getElementById('feishuStateSuccess');
+                const subtitle = modal.querySelector('.feishu-modal-subtitle');
+
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '扫码创建新的飞书机器人，并自动接入当前渠道。';
+                if (success) {
+                    success.classList.add('active');
+                    success.style.display = 'flex';
+                }
+            }
+
+            // 点击飞书卡片的连接按钮打开弹窗
+            const feishuCard = document.querySelector('.supported-card:has(.supported-icon.feishu)');
+            if (feishuCard) {
+                const connectBtn = feishuCard.querySelector('.connect-btn');
+                if (connectBtn) {
+                    connectBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openFeishuModal();
+                    });
+                }
+                feishuCard.addEventListener('click', function(e) {
+                    if (!e.target.closest('.connect-btn')) {
+                        openFeishuModal();
+                    }
+                });
+            }
+
+            // 点击遮罩关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeFeishuModal();
+                }
+            });
+        })();
+
+        // ==================== QQ 连接弹窗逻辑 ====================
+        (function() {
+            const modal = document.getElementById('qqModal');
+            const clientSecretInput = document.getElementById('qqClientSecret');
+            let secretVisible = false;
+
+            // 打开弹窗
+            window.openQQModal = function() {
+                modal.classList.add('active');
+                resetQQModal();
+            };
+
+            // 关闭弹窗
+            window.closeQQModal = function() {
+                modal.classList.remove('active');
+            };
+
+            // 重置弹窗
+            function resetQQModal() {
+                const tabNew = document.getElementById('qqTabNew');
+                const tabExisting = document.getElementById('qqTabExisting');
+                const contentNew = document.getElementById('qqContentNew');
+                const contentExisting = document.getElementById('qqContentExisting');
+                const loading = document.getElementById('qqStateLoading');
+                const success = document.getElementById('qqStateSuccess');
+                const progressFill = document.getElementById('qqProgressFill');
+                const subtitle = modal.querySelector('.qq-modal-subtitle');
+                const appIdInput = document.getElementById('qqAppId');
+
+                if (tabNew) tabNew.classList.add('active');
+                if (tabExisting) tabExisting.classList.remove('active');
+                if (contentNew) {
+                    contentNew.classList.add('active');
+                    contentNew.style.display = '';
+                }
+                if (contentExisting) {
+                    contentExisting.classList.remove('active');
+                    contentExisting.style.display = '';
+                }
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = '';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = '';
+                }
+                if (subtitle) subtitle.textContent = '通过 OpenClaw 内置频道连接 QQ 机器人';
+                if (progressFill) progressFill.style.width = '0%';
+                if (appIdInput) appIdInput.value = '';
+                if (clientSecretInput) {
+                    clientSecretInput.value = '';
+                    clientSecretInput.type = 'password';
+                }
+                secretVisible = false;
+                const eyeIcon = document.getElementById('qqEyeIcon');
+                if (eyeIcon) {
+                    eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                }
+            }
+
+            // 切换 Tab
+            window.switchQQTab = function(tab) {
+                const tabNew = document.getElementById('qqTabNew');
+                const tabExisting = document.getElementById('qqTabExisting');
+                const contentNew = document.getElementById('qqContentNew');
+                const contentExisting = document.getElementById('qqContentExisting');
+                if (tab === 'new') {
+                    tabNew.classList.add('active');
+                    tabExisting.classList.remove('active');
+                    contentNew.classList.add('active');
+                    contentExisting.classList.remove('active');
+                } else {
+                    tabNew.classList.remove('active');
+                    tabExisting.classList.add('active');
+                    contentNew.classList.remove('active');
+                    contentExisting.classList.add('active');
+                }
+            };
+
+            // 重新生成二维码
+            window.regenerateQQQR = function() {
+                const qrBox = document.querySelector('.qq-qr-placeholder');
+                if (qrBox) {
+                    qrBox.style.opacity = '0.5';
+                    setTimeout(() => {
+                        qrBox.style.opacity = '1';
+                    }, 200);
+                }
+            };
+
+            // 切换密码显示
+            window.toggleQQSecret = function() {
+                if (!clientSecretInput) return;
+                secretVisible = !secretVisible;
+                clientSecretInput.type = secretVisible ? 'text' : 'password';
+                const eyeIcon = document.getElementById('qqEyeIcon');
+                if (eyeIcon) {
+                    if (secretVisible) {
+                        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+                    } else {
+                        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                    }
+                }
+            };
+
+            // 保存并连接
+            window.saveQQConnect = function() {
+                const appId = document.getElementById('qqAppId').value.trim();
+                const clientSecret = clientSecretInput.value.trim();
+                if (!appId || !clientSecret) {
+                    alert('请填写 App ID 和 Client Secret');
+                    return;
+                }
+                showQQLoading();
+            };
+
+            // 显示 Loading 状态
+            function showQQLoading() {
+                const contentNew = document.getElementById('qqContentNew');
+                const contentExisting = document.getElementById('qqContentExisting');
+                const loading = document.getElementById('qqStateLoading');
+                const success = document.getElementById('qqStateSuccess');
+                const progressFill = document.getElementById('qqProgressFill');
+                const subtitle = modal.querySelector('.qq-modal-subtitle');
+
+                if (contentNew) contentNew.style.display = 'none';
+                if (contentExisting) contentExisting.style.display = 'none';
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '正在连接 QQ 机器人...';
+
+                if (loading) {
+                    loading.classList.add('active');
+                    loading.style.display = 'flex';
+                }
+
+                setTimeout(() => {
+                    if (progressFill) progressFill.style.width = '100%';
+                }, 100);
+
+                setTimeout(() => {
+                    showQQSuccess();
+                }, 3000);
+            }
+
+            // 显示 Success 状态
+            function showQQSuccess() {
+                const loading = document.getElementById('qqStateLoading');
+                const success = document.getElementById('qqStateSuccess');
+                const subtitle = modal.querySelector('.qq-modal-subtitle');
+
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = 'QQ 机器人连接成功';
+                if (success) {
+                    success.classList.add('active');
+                    success.style.display = 'flex';
+                }
+            }
+
+            // 点击 QQ 卡片的连接按钮打开弹窗
+            const qqCard = document.querySelector('.supported-card:has(.supported-icon.qq)');
+            if (qqCard) {
+                const connectBtn = qqCard.querySelector('.connect-btn');
+                if (connectBtn) {
+                    connectBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openQQModal();
+                    });
+                }
+                qqCard.addEventListener('click', function(e) {
+                    if (!e.target.closest('.connect-btn')) {
+                        openQQModal();
+                    }
+                });
+            }
+
+            // 点击遮罩关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeQQModal();
+                }
+            });
+        })();
+
+        // ==================== 钉钉连接弹窗逻辑 ====================
+        (function() {
+            const modal = document.getElementById('dingtalkModal');
+            const clientSecretInput = document.getElementById('dingtalkClientSecret');
+            let secretVisible = false;
+
+            // 打开弹窗
+            window.openDingtalkModal = function() {
+                modal.classList.add('active');
+                resetDingtalkModal();
+            };
+
+            // 关闭弹窗
+            window.closeDingtalkModal = function() {
+                modal.classList.remove('active');
+            };
+
+            // 重置弹窗
+            function resetDingtalkModal() {
+                const config = document.getElementById('dingtalkStateConfig');
+                const loading = document.getElementById('dingtalkStateLoading');
+                const success = document.getElementById('dingtalkStateSuccess');
+                const progressFill = document.getElementById('dingtalkProgressFill');
+                const subtitle = modal.querySelector('.dingtalk-modal-subtitle');
+                const clientIdInput = document.getElementById('dingtalkClientId');
+
+                if (config) {
+                    config.classList.add('active');
+                    config.style.display = '';
+                }
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = '';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = '';
+                }
+                if (subtitle) subtitle.textContent = '通过 OpenClaw 渠道插件连接钉钉（Stream 模式）';
+                if (progressFill) progressFill.style.width = '0%';
+                if (clientIdInput) clientIdInput.value = '';
+                if (clientSecretInput) {
+                    clientSecretInput.value = '';
+                    clientSecretInput.type = 'password';
+                }
+                secretVisible = false;
+                const eyeIcon = document.getElementById('dingtalkEyeIcon');
+                if (eyeIcon) {
+                    eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                }
+            }
+
+            // 切换密码显示
+            window.toggleDingtalkSecret = function() {
+                if (!clientSecretInput) return;
+                secretVisible = !secretVisible;
+                clientSecretInput.type = secretVisible ? 'text' : 'password';
+                const eyeIcon = document.getElementById('dingtalkEyeIcon');
+                if (eyeIcon) {
+                    if (secretVisible) {
+                        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+                    } else {
+                        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                    }
+                }
+            };
+
+            // 验证配置
+            window.verifyDingtalkConfig = function() {
+                const clientId = document.getElementById('dingtalkClientId').value.trim();
+                const clientSecret = clientSecretInput.value.trim();
+                if (!clientId || !clientSecret) {
+                    alert('请填写 Client ID 和 Client Secret');
+                    return;
+                }
+                alert('配置验证通过');
+            };
+
+            // 保存并连接
+            window.saveDingtalkConnect = function() {
+                const clientId = document.getElementById('dingtalkClientId').value.trim();
+                const clientSecret = clientSecretInput.value.trim();
+                if (!clientId || !clientSecret) {
+                    alert('请填写 Client ID 和 Client Secret');
+                    return;
+                }
+                showDingtalkLoading();
+            };
+
+            // 显示 Loading 状态
+            function showDingtalkLoading() {
+                const config = document.getElementById('dingtalkStateConfig');
+                const loading = document.getElementById('dingtalkStateLoading');
+                const success = document.getElementById('dingtalkStateSuccess');
+                const progressFill = document.getElementById('dingtalkProgressFill');
+                const subtitle = modal.querySelector('.dingtalk-modal-subtitle');
+
+                if (config) {
+                    config.classList.remove('active');
+                    config.style.display = 'none';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '正在连接钉钉...';
+
+                if (loading) {
+                    loading.classList.add('active');
+                    loading.style.display = 'flex';
+                }
+
+                setTimeout(() => {
+                    if (progressFill) progressFill.style.width = '100%';
+                }, 100);
+
+                setTimeout(() => {
+                    showDingtalkSuccess();
+                }, 3000);
+            }
+
+            // 显示 Success 状态
+            function showDingtalkSuccess() {
+                const loading = document.getElementById('dingtalkStateLoading');
+                const success = document.getElementById('dingtalkStateSuccess');
+                const subtitle = modal.querySelector('.dingtalk-modal-subtitle');
+
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '钉钉连接成功';
+                if (success) {
+                    success.classList.add('active');
+                    success.style.display = 'flex';
+                }
+            }
+
+            // 点击钉钉卡片的连接按钮打开弹窗
+            const dingtalkCard = document.querySelector('.supported-card:has(.supported-icon.dingtalk)');
+            if (dingtalkCard) {
+                const connectBtn = dingtalkCard.querySelector('.connect-btn');
+                if (connectBtn) {
+                    connectBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openDingtalkModal();
+                    });
+                }
+                dingtalkCard.addEventListener('click', function(e) {
+                    if (!e.target.closest('.connect-btn')) {
+                        openDingtalkModal();
+                    }
+                });
+            }
+
+            // 点击遮罩关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeDingtalkModal();
+                }
+            });
+        })();
+
+        // ==================== WeCom 连接弹窗逻辑 ====================
+        (function() {
+            const modal = document.getElementById('wecomModal');
+            const secretInput = document.getElementById('wecomSecret');
+            let secretVisible = false;
+
+            // 打开弹窗
+            window.openWecomModal = function() {
+                modal.classList.add('active');
+                resetWecomModal();
+            };
+
+            // 关闭弹窗
+            window.closeWecomModal = function() {
+                modal.classList.remove('active');
+            };
+
+            // 重置弹窗
+            function resetWecomModal() {
+                const config = document.getElementById('wecomStateConfig');
+                const loading = document.getElementById('wecomStateLoading');
+                const success = document.getElementById('wecomStateSuccess');
+                const progressFill = document.getElementById('wecomProgressFill');
+                const subtitle = modal.querySelector('.wecom-modal-subtitle');
+                const corpIdInput = document.getElementById('wecomCorpId');
+
+                if (config) {
+                    config.classList.add('active');
+                    config.style.display = '';
+                }
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = '';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = '';
+                }
+                if (subtitle) subtitle.textContent = '通过插件连接企业微信机器人';
+                if (progressFill) progressFill.style.width = '0%';
+                if (corpIdInput) corpIdInput.value = '';
+                if (secretInput) {
+                    secretInput.value = '';
+                    secretInput.type = 'password';
+                }
+                secretVisible = false;
+                const eyeIcon = document.getElementById('wecomEyeIcon');
+                if (eyeIcon) {
+                    eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                }
+            }
+
+            // 切换密码显示
+            window.toggleWecomSecret = function() {
+                if (!secretInput) return;
+                secretVisible = !secretVisible;
+                secretInput.type = secretVisible ? 'text' : 'password';
+                const eyeIcon = document.getElementById('wecomEyeIcon');
+                if (eyeIcon) {
+                    if (secretVisible) {
+                        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+                    } else {
+                        eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+                    }
+                }
+            };
+
+            // 验证配置
+            window.verifyWecomConfig = function() {
+                const corpId = document.getElementById('wecomCorpId').value.trim();
+                const secret = secretInput.value.trim();
+                if (!corpId || !secret) {
+                    alert('请填写 Corp ID 和 Secret');
+                    return;
+                }
+                alert('配置验证通过');
+            };
+
+            // 保存并连接
+            window.saveWecomConnect = function() {
+                const corpId = document.getElementById('wecomCorpId').value.trim();
+                const secret = secretInput.value.trim();
+                if (!corpId || !secret) {
+                    alert('请填写 Corp ID 和 Secret');
+                    return;
+                }
+                showWecomLoading();
+            };
+
+            // 显示 Loading 状态
+            function showWecomLoading() {
+                const config = document.getElementById('wecomStateConfig');
+                const loading = document.getElementById('wecomStateLoading');
+                const success = document.getElementById('wecomStateSuccess');
+                const progressFill = document.getElementById('wecomProgressFill');
+                const subtitle = modal.querySelector('.wecom-modal-subtitle');
+
+                if (config) {
+                    config.classList.remove('active');
+                    config.style.display = 'none';
+                }
+                if (success) {
+                    success.classList.remove('active');
+                    success.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = '正在连接 WeCom...';
+
+                if (loading) {
+                    loading.classList.add('active');
+                    loading.style.display = 'flex';
+                }
+
+                setTimeout(() => {
+                    if (progressFill) progressFill.style.width = '100%';
+                }, 100);
+
+                setTimeout(() => {
+                    showWecomSuccess();
+                }, 3000);
+            }
+
+            // 显示 Success 状态
+            function showWecomSuccess() {
+                const loading = document.getElementById('wecomStateLoading');
+                const success = document.getElementById('wecomStateSuccess');
+                const subtitle = modal.querySelector('.wecom-modal-subtitle');
+
+                if (loading) {
+                    loading.classList.remove('active');
+                    loading.style.display = 'none';
+                }
+                if (subtitle) subtitle.textContent = 'WeCom 连接成功';
+                if (success) {
+                    success.classList.add('active');
+                    success.style.display = 'flex';
+                }
+            }
+
+            // 点击 WeCom 卡片的连接按钮打开弹窗
+            const wecomCard = document.querySelector('.supported-card:has(.supported-icon.wecom)');
+            if (wecomCard) {
+                const connectBtn = wecomCard.querySelector('.connect-btn');
+                if (connectBtn) {
+                    connectBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openWecomModal();
+                    });
+                }
+                wecomCard.addEventListener('click', function(e) {
+                    if (!e.target.closest('.connect-btn')) {
+                        openWecomModal();
+                    }
+                });
+            }
+
+            // 点击遮罩关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeWecomModal();
+                }
+            });
+        })();
+
+        // ==================== 已配置频道账户管理 ====================
+        (function() {
+            // 管理账户状态
+            window.toggleManageMode = function(accountId) {
+                const accountEl = document.getElementById(accountId);
+                if (!accountEl) return;
+                accountEl.classList.toggle('editing');
+            };
+
+            // 编辑账户
+            window.editAccount = function(accountId) {
+                const accountEl = document.getElementById(accountId);
+                if (!accountEl) return;
+                const accountIdText = accountEl.querySelector('.account-id');
+                const text = accountIdText ? accountIdText.textContent : '';
+                const newText = prompt('编辑账号 ID：', text);
+                if (newText && newText.trim()) {
+                    accountIdText.textContent = newText.trim();
+                }
+                accountEl.classList.remove('editing');
+            };
+
+            // 删除账户
+            window.deleteAccount = function(accountId) {
+                const accountEl = document.getElementById(accountId);
+                if (!accountEl) return;
+                if (confirm('确定要删除此账号吗？')) {
+                    accountEl.remove();
+                }
+            };
+
+            // Agent 下拉框开关
+            window.toggleAgentDropdown = function(el) {
+                const dropdown = el.querySelector('.account-agent-dropdown');
+                if (!dropdown) return;
+                const isOpen = dropdown.classList.contains('active');
+                document.querySelectorAll('.account-agent-dropdown').forEach(d => d.classList.remove('active'));
+                if (!isOpen) {
+                    dropdown.classList.add('active');
+                }
+            };
+
+            // 选择 Agent
+            window.selectAgent = function(optionEl, agentName, avatarSrc) {
+                const selectEl = optionEl.closest('.account-agent-select');
+                if (selectEl) {
+                    const textEl = selectEl.querySelector('.agent-select-text');
+                    if (textEl) textEl.textContent = agentName;
+                    const avatarEl = selectEl.querySelector('.agent-avatar');
+                    if (avatarEl && avatarSrc) avatarEl.src = avatarSrc;
+                }
+                document.querySelectorAll('.account-agent-dropdown').forEach(d => d.classList.remove('active'));
+            };
+
+            // 点击页面其他地方关闭下拉框
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.account-agent-select')) {
+                    document.querySelectorAll('.account-agent-dropdown').forEach(d => d.classList.remove('active'));
+                }
+            });
+        })();
     </script>
 
     <!-- 安装成功弹窗 -->
