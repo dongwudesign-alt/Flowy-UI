@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>设置 - FlowyAIPC</title>
+    <title>设置 - AIPC</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -801,52 +801,56 @@
         /* ========== 版本更新页面样式 ========== */
         .version-card {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
-            padding: 40px 24px 32px;
+            justify-content: center;
+            gap: 24px;
+            padding: 40px 24px;
             text-align: center;
         }
 
         .version-icon {
-            width: 64px;
-            height: 64px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: var(--accent-light);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            flex-shrink: 0;
         }
 
         .version-icon svg {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             color: var(--accent);
         }
 
         .version-label {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-tertiary);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .version-number {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
             color: var(--text-primary);
             letter-spacing: -0.3px;
+            line-height: 1;
             font-family: 'SF Mono', 'Cascadia Code', 'Noto Sans SC', monospace;
         }
 
         .version-channel {
             display: inline-block;
-            margin-top: 10px;
-            font-size: 11px;
+            margin-top: 12px;
+            font-size: 12px;
             font-weight: 600;
             color: var(--accent);
             background: var(--accent-light);
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
+            line-height: 1.4;
         }
 
         .version-divider {
@@ -857,7 +861,7 @@
         }
 
         .version-action {
-            padding: 20px 24px 24px;
+            padding: 24px 24px 32px;
             display: flex;
             justify-content: center;
         }
@@ -866,7 +870,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 32px;
+            padding: 12px 36px;
             border-radius: 10px;
             font-size: 14px;
             font-weight: 600;
@@ -890,6 +894,43 @@
 
         .update-btn:active {
             transform: translateY(0);
+        }
+
+        /* ========== 关于页面样式 ========== */
+        .about-card {
+            padding: 8px 24px 20px;
+        }
+
+        .about-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .about-subtitle {
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .about-line {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .about-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border-color);
+            margin: 12px 0;
+        }
+
+        .about-copyright {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            line-height: 1.5;
         }
 
         /* ========== 反馈页面样式 ========== */
@@ -1719,7 +1760,7 @@
         <div class="title-bar">
             <div class="title-bar-left">
                 <div class="title-bar-icon">F</div>
-                <span>FlowyAIPC</span>
+                <span>AIPC</span>
             </div>
             <div class="window-controls">
                 <button class="window-btn minimize" title="最小化">
@@ -1841,6 +1882,13 @@
                         </svg>
                         <span class="nav-label">通用</span>
                     </div>
+                    <div class="settings-nav-item" data-section="points">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="6"/>
+                            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                        <span class="nav-label">积分</span>
+                    </div>
                     <div class="settings-nav-item" data-section="gateway">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -1852,6 +1900,12 @@
                             <circle cx="17" cy="17" r="1" fill="currentColor"/>
                         </svg>
                         <span class="nav-label">网关</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="security">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span class="nav-label">安全</span>
                     </div>
                     <div class="settings-nav-item" data-section="account">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1874,19 +1928,6 @@
                         </svg>
                         <span class="nav-label">反馈</span>
                     </div>
-                    <div class="settings-nav-item" data-section="security">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                        <span class="nav-label">安全</span>
-                    </div>
-                    <div class="settings-nav-item" data-section="points">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="8" r="6"/>
-                            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
-                        </svg>
-                        <span class="nav-label">积分</span>
-                    </div>
                 </aside>
             </div>
 
@@ -1895,7 +1936,7 @@
                 <header class="main-header">
                     <div class="header-left">
                         <h1 class="header-title" id="pageTitle">通用</h1>
-                        <span class="header-subtitle" id="pageSubtitle">自定义 FlowyAIPC 的行为与偏好</span>
+                        <span class="header-subtitle" id="pageSubtitle">自定义 AIPC 的行为与偏好</span>
                     </div>
                 </header>
 
@@ -1953,7 +1994,7 @@
                             <div class="settings-item">
                                 <div class="settings-item-info">
                                     <div class="settings-item-label">开机自动启动</div>
-                                    <div class="settings-item-desc">开启后电脑登录系统时自动运行 FlowyAIPC；关闭则开机不自动启动客户端</div>
+                                    <div class="settings-item-desc">开启后电脑登录系统时自动运行 AIPC；关闭则开机不自动启动客户端</div>
                                 </div>
                                 <div class="settings-item-control">
                                     <label class="toggle-switch">
@@ -2074,13 +2115,6 @@
                                 版本信息
                             </div>
                             <div class="version-card">
-                                <div class="version-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="23 4 23 10 17 10"/>
-                                        <polyline points="1 20 1 14 7 14"/>
-                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-                                    </svg>
-                                </div>
                                 <div class="version-label">当前版本</div>
                                 <div class="version-number">v5.1.2-beta.25</div>
                                 <span class="version-channel">Beta 渠道</span>
@@ -2093,6 +2127,22 @@
                                     </svg>
                                     版本更新
                                 </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-group-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4M12 8h.01"/>
+                                </svg>
+                                关于
+                            </div>
+                            <div class="about-card">
+                                <div class="about-title">AIPC <span class="about-subtitle">- 图形化 AI 助手</span></div>
+                                <div class="about-line">基于 OpenClaw</div>
+                                <div class="about-line">版本 5.1.4-release.0</div>
+                                <div class="about-copyright">Copyright © 2025 - 2026 Starwave Inc.. All Rights Reserved.</div>
                             </div>
                         </div>
                     </div>
@@ -2491,7 +2541,7 @@
                             <div class="settings-item">
                                 <div class="settings-item-info">
                                     <div class="settings-item-label">自动启动网关</div>
-                                    <div class="settings-item-desc">开启后 FlowyAIPC 客户端启动时自动拉起网关服务；关闭则软件打开后需手动启动网关</div>
+                                    <div class="settings-item-desc">开启后 AIPC 客户端启动时自动拉起网关服务；关闭则软件打开后需手动启动网关</div>
                                 </div>
                                 <div class="settings-item-control">
                                     <label class="toggle-switch">
@@ -2535,7 +2585,7 @@
             };
 
             const pageMeta = {
-                general: { title: '通用', subtitle: '自定义 FlowyAIPC 的行为与偏好' },
+                general: { title: '通用', subtitle: '自定义 AIPC 的行为与偏好' },
                 gateway: { title: '网关', subtitle: '管理网关服务与开发者选项' },
                 account: { title: '账户', subtitle: '管理账号绑定与登录状态' },
                 update: { title: '更新', subtitle: '查看版本信息与检查更新' },
