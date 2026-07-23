@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QClaw - AI 对话助手</title>
+    <title>频道</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -2221,7 +2221,7 @@
                                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                                 </svg>
-                                <span>连接</span>
+                                <span>频道</span>
                             </div>
                             <div class="nav-item">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2309,12 +2309,10 @@
                         width: 40px;
                         height: 40px;
                         border-radius: 10px;
-                        background: #3370ff;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        color: white;
-                        font-size: 18px;
+                        overflow: hidden;
                     }
                     .configured-name {
                         font-size: 15px;
@@ -2567,16 +2565,8 @@
                         align-items: center;
                         justify-content: center;
                         flex-shrink: 0;
-                        font-size: 20px;
+                        overflow: hidden;
                     }
-                    .supported-icon.wechat { background: #07c160; color: white; }
-                    .supported-icon.feishu { background: #3370ff; color: white; }
-                    .supported-icon.qq { background: #12b7f5; color: white; }
-                    .supported-icon.telegram { background: #0088cc; color: white; }
-                    .supported-icon.discord { background: #5865f2; color: white; }
-                    .supported-icon.whatsapp { background: #25d366; color: white; }
-                    .supported-icon.dingtalk { background: #3370ff; color: white; }
-                    .supported-icon.wecom { background: #2bae66; color: white; }
                     /* 微信卡片特殊标记 */
                     .supported-card.wechat-card { cursor: pointer; }
                     .supported-info {
@@ -4511,6 +4501,305 @@
                     .wecom-success-btn:hover {
                         background: #249658;
                     }
+                /* ==================== Feishu 更新弹窗 ==================== */
+                    .feishu-update-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0, 0, 0, 0.45);
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1100;
+                        opacity: 0;
+                        transition: opacity 0.25s ease;
+                    }
+                    .feishu-update-overlay.active {
+                        display: flex;
+                        opacity: 1;
+                    }
+                    .feishu-update-modal {
+                        background: #ffffff;
+                        border-radius: 16px;
+                        width: 460px;
+                        max-width: 90vw;
+                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                        transform: scale(0.95) translateY(10px);
+                        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    .feishu-update-overlay.active .feishu-update-modal {
+                        transform: scale(1) translateY(0);
+                    }
+
+                    /* Header */
+                    .feishu-update-header {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #f0f0f0;
+                    }
+                    .feishu-update-header-left {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+                    .feishu-update-header-icon {
+                        width: 32px;
+                        height: 32px;
+                        background: linear-gradient(135deg, #3370ff, #2563eb);
+                        border-radius: 8px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                    }
+                    .feishu-update-header-icon svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .feishu-update-header-text {
+                        font-size: 15px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                    }
+                    .feishu-update-header-actions {
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                    }
+                    .feishu-update-info-btn {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .feishu-update-info-btn:hover {
+                        background: #f0f4ff;
+                        color: #3370ff;
+                    }
+                    .feishu-update-info-btn svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+                    .feishu-update-close {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        color: #999;
+                        border: none;
+                        background: transparent;
+                    }
+                    .feishu-update-close:hover {
+                        background: #f5f5f5;
+                        color: #1a1a1a;
+                    }
+                    .feishu-update-close svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+
+                    /* Body */
+                    .feishu-update-body {
+                        padding: 24px 28px 28px;
+                    }
+                    .feishu-update-title-row {
+                        display: flex;
+                        align-items: flex-start;
+                        justify-content: space-between;
+                        margin-bottom: 8px;
+                    }
+                    .feishu-update-title {
+                        font-size: 18px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        line-height: 1.3;
+                    }
+                    .feishu-update-badge {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 4px;
+                        padding: 4px 10px;
+                        border-radius: 20px;
+                        background: #f0fdf4;
+                        color: #16a34a;
+                        font-size: 12px;
+                        font-weight: 500;
+                        white-space: nowrap;
+                        border: 1px solid #dcfce7;
+                    }
+                    .feishu-update-badge svg {
+                        width: 12px;
+                        height: 12px;
+                    }
+                    .feishu-update-desc {
+                        font-size: 13px;
+                        color: #888;
+                        line-height: 1.5;
+                        margin-bottom: 24px;
+                    }
+
+                    /* Form */
+                    .feishu-update-form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 18px;
+                    }
+                    .feishu-update-form-item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 6px;
+                    }
+                    .feishu-update-form-label {
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: #1a1a1a;
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                    }
+                    .feishu-update-required {
+                        color: #ef4444;
+                    }
+                    .feishu-update-form-input {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border: 1px solid #e0e0e0;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        color: #1a1a1a;
+                        background: #fafafa;
+                        transition: all 0.2s;
+                        outline: none;
+                        box-sizing: border-box;
+                        font-family: inherit;
+                    }
+                    .feishu-update-form-input:focus {
+                        border-color: #3370ff;
+                        background: #ffffff;
+                        box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.08);
+                    }
+                    .feishu-update-form-input::placeholder {
+                        color: #bbb;
+                    }
+                    .feishu-update-form-input-wrapper {
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                    }
+                    .feishu-update-form-input-wrapper .feishu-update-form-input {
+                        padding-right: 40px;
+                    }
+                    .feishu-update-form-eye {
+                        position: absolute;
+                        right: 8px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: 28px;
+                        height: 28px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        color: #999;
+                        border-radius: 4px;
+                        transition: all 0.2s;
+                    }
+                    .feishu-update-form-eye:hover {
+                        background: #f0f0f0;
+                        color: #666;
+                    }
+                    .feishu-update-form-eye svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+                    .feishu-update-form-hint {
+                        font-size: 12px;
+                        color: #aaa;
+                    }
+
+                    /* Footer */
+                    .feishu-update-footer {
+                        display: flex;
+                        justify-content: flex-end;
+                        padding: 16px 28px 24px;
+                        border-top: 1px solid #f0f0f0;
+                    }
+                    .feishu-update-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        padding: 10px 24px;
+                        background: #3370ff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        font-family: inherit;
+                    }
+                    .feishu-update-btn:hover {
+                        background: #2563eb;
+                        box-shadow: 0 2px 8px rgba(51, 112, 255, 0.3);
+                    }
+                    .feishu-update-btn:active {
+                        transform: scale(0.98);
+                    }
+                    .feishu-update-btn svg {
+                        width: 16px;
+                        height: 16px;
+                    }
+
+                    /* Toast 通知 */
+                    .feishu-toast {
+                        position: fixed;
+                        top: 24px;
+                        left: 50%;
+                        transform: translateX(-50%) translateY(-20px);
+                        padding: 12px 24px;
+                        border-radius: 10px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        z-index: 9999;
+                        opacity: 0;
+                        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+                        pointer-events: none;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+                    }
+                    .feishu-toast.show {
+                        opacity: 1;
+                        transform: translateX(-50%) translateY(0);
+                    }
+                    .feishu-toast.success {
+                        background: #f0fdf4;
+                        color: #16a34a;
+                        border: 1px solid #dcfce7;
+                    }
+                    .feishu-toast.error {
+                        background: #fef2f2;
+                        color: #ef4444;
+                        border: 1px solid #fecaca;
+                    }
                 </style>
 
                 <!-- 已配置频道 -->
@@ -4520,9 +4809,7 @@
                         <div class="configured-header">
                             <div class="configured-info">
                                 <div class="configured-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;">
-                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                    </svg>
+                                    <img src="app icon/lark.png" alt="飞书" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                                 </div>
                                 <div>
                                     <div class="configured-name">
@@ -4613,14 +4900,11 @@
                     <div class="supported-grid">
                         <div class="supported-card wechat-card">
                             <div class="supported-icon wechat">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px;">
-                                    <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
-                                </svg>
+                                <img src="app icon/wechat.png" alt="微信" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                             </div>
                             <div class="supported-info">
                                 <div class="supported-name-row">
                                     <span class="supported-name">微信</span>
-                                    <span class="supported-badge">插件</span>
                                 </div>
                                 <div class="supported-desc">通过腾讯官方 OpenClaw 插件扫码连接个人微信</div>
                             </div>
@@ -4628,14 +4912,11 @@
                         </div>
                         <div class="supported-card">
                             <div class="supported-icon feishu">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                </svg>
+                                <img src="app icon/lark.png" alt="飞书" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                             </div>
                             <div class="supported-info">
                                 <div class="supported-name-row">
                                     <span class="supported-name">飞书</span>
-                                    <span class="supported-badge">插件</span>
                                 </div>
                                 <div class="supported-desc">通过飞书官方推出的 OpenClaw 插件连接飞书/Lark 机器人</div>
                             </div>
@@ -4643,14 +4924,11 @@
                         </div>
                         <div class="supported-card">
                             <div class="supported-icon qq">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M12.003 2c-2.265 0-6.29 1.364-6.29 7.325v1.195S3.55 14.96 3.55 17.474c0 .665.17 1.025.281 1.025.114 0 .902-.484 1.748-2.072 0 0-.18 2.197 1.904 3.967 0 0-1.77.495-1.77 1.182 0 .686 4.078.43 6.29.43 2.21 0 6.287.257 6.287-.43 0-.687-1.768-1.182-1.768-1.182 2.085-1.77 1.905-3.967 1.905-3.967.845 1.588 1.634 2.072 1.746 2.072.111 0 .283-.36.283-1.025 0-2.514-2.166-6.954-2.166-6.954V9.325C18.29 3.364 14.268 2 12.003 2z"/>
-                                </svg>
+                                <img src="app icon/QQ.png" alt="QQ" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                             </div>
                             <div class="supported-info">
                                 <div class="supported-name-row">
                                     <span class="supported-name">QQ</span>
-                                    <span class="supported-badge">插件</span>
                                 </div>
                                 <div class="supported-desc">通过 OpenClaw 内置频道连接 QQ 机器人</div>
                             </div>
@@ -4659,14 +4937,11 @@
 
                         <div class="supported-card">
                             <div class="supported-icon dingtalk">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M12.146 2.846c-.462-.068-.893.053-1.22.337-.326.284-.49.68-.46 1.08.03.4.25.77.61 1.01.36.24.81.32 1.24.22.43-.1.79-.36 1-.73.21-.37.25-.8.11-1.2-.14-.4-.44-.71-.84-.85-.15-.05-.3-.08-.44-.07zm-3.5 2.5c-.3-.04-.58.04-.82.22-.24.18-.4.44-.44.73-.04.29.04.58.22.82.18.24.44.4.73.44.29.04.58-.04.82-.22.24-.18.4-.44.44-.73.04-.29-.04-.58-.22-.82-.18-.24-.44-.4-.73-.44zm7 0c-.3-.04-.58.04-.82.22-.24.18-.4.44-.44.73-.04.29.04.58.22.82.18.24.44.4.73.44.29.04.58-.04.82-.22.24-.18.4-.44.44-.73.04-.29-.04-.58-.22-.82-.18-.24-.44-.4-.73-.44zm-8.5 4c-.2-.03-.39.03-.55.15-.16.12-.27.3-.3.5-.03.2.03.39.15.55.12.16.3.27.5.3.2.03.39-.03.55-.15.16-.12.27-.3.3-.5.03-.2-.03-.39-.15-.55-.12-.16-.3-.27-.5-.3zm10 0c-.2-.03-.39.03-.55.15-.16.12-.27.3-.3.5-.03.2.03.39.15.55.12.16.3.27.5.3.2.03.39-.03.55-.15.16-.12.27-.3.3-.5.03-.2-.03-.39-.15-.55-.12-.16-.3-.27-.5-.3zm-9 3.5c-.15-.02-.29.02-.41.11-.12.09-.2.22-.22.37-.02.15.02.29.11.41.09.12.22.2.37.22.15.02.29-.02.41-.11.12-.09.2-.22.22-.37.02-.15-.02-.29-.11-.41-.09-.12-.22-.2-.37-.22zm8 0c-.15-.02-.29.02-.41.11-.12.09-.2.22-.22.37-.02.15.02.29.11.41.09.12.22.2.37.22.15.02.29-.02.41-.11.12-.09.2-.22.22-.37.02-.15-.02-.29-.11-.41-.09-.12-.22-.2-.37-.22zM12 15.5c-2.5 0-4.5 1.5-4.5 3.5s2 3.5 4.5 3.5 4.5-1.5 4.5-3.5-2-3.5-4.5-3.5zm-6.5 1c-.1-.01-.19.01-.27.07-.08.06-.14.14-.15.24-.01.1.01.19.07.27.06.08.14.14.24.15.1.01.19-.01.27-.07.08-.06.14-.14.15-.24.01-.1-.01-.19-.07-.27-.06-.08-.14-.14-.24-.15zm13 0c-.1-.01-.19.01-.27.07-.08.06-.14.14-.15.24-.01.1.01.19.07.27.06.08.14.14.24.15.1.01.19-.01.27-.07.08-.06.14-.14.15-.24.01-.1-.01-.19-.07-.27-.06-.08-.14-.14-.24-.15z"/>
-                                </svg>
+                                <img src="app icon/dingding.png" alt="钉钉" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                             </div>
                             <div class="supported-info">
                                 <div class="supported-name-row">
                                     <span class="supported-name">钉钉</span>
-                                    <span class="supported-badge">插件</span>
                                 </div>
                                 <div class="supported-desc">通过 OpenClaw 渠道插件连接钉钉（Stream 模式）</div>
                             </div>
@@ -4674,14 +4949,11 @@
                         </div>
                         <div class="supported-card">
                             <div class="supported-icon wecom">
-                                <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                                </svg>
+                                <img src="app icon/wecom.png" alt="WeCom" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                             </div>
                             <div class="supported-info">
                                 <div class="supported-name-row">
                                     <span class="supported-name">WeCom</span>
-                                    <span class="supported-badge">插件</span>
                                 </div>
                                 <div class="supported-desc">通过插件连接企业微信机器人</div>
                             </div>
@@ -4845,19 +5117,19 @@
                         <ol class="wecom-guide-list">
                             <li>先在 OpenClaw 安装并启用 wecom 插件</li>
                             <li>在企业微信管理后台创建应用并获取凭证</li>
-                            <li>填写 Corp ID 和 Secret</li>
+                            <li>填写 Bot ID 和 Secret</li>
                         </ol>
                     </div>
                     <div class="wecom-form">
                         <div class="wecom-form-item">
                             <label class="wecom-form-label">
-                                Corp ID <span class="wecom-required">*</span>
+                                机器人 Bot ID <span class="wecom-required">*</span>
                             </label>
                             <input type="text" class="wecom-form-input" placeholder="wwxxxxxxxxxxxxxxxx" id="wecomCorpId">
                         </div>
                         <div class="wecom-form-item">
                             <label class="wecom-form-label">
-                                Secret <span class="wecom-required">*</span>
+                                应用 Secret <span class="wecom-required">*</span>
                             </label>
                             <div class="wecom-form-input-wrapper">
                                 <input type="password" class="wecom-form-input" placeholder="您的应用密钥" id="wecomSecret">
@@ -5206,6 +5478,90 @@
         </div>
     </div>
 
+    <!-- Feishu 更新配置弹窗 -->
+    <div class="feishu-update-overlay" id="feishuUpdateModal">
+        <div class="feishu-update-modal">
+            <!-- Header -->
+            <div class="feishu-update-header">
+                <div class="feishu-update-header-left">
+                    <div class="feishu-update-header-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <span class="feishu-update-header-text">Feishu / Lark</span>
+                </div>
+                <div class="feishu-update-header-actions">
+                    <button class="feishu-update-info-btn" onclick="showUpdateInfo()" title="帮助信息">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                    </button>
+                    <button class="feishu-update-close" onclick="closeFeishuUpdateModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="feishu-update-body">
+                <div class="feishu-update-title-row">
+                    <h3 class="feishu-update-title">更新 Feishu / Lark</h3>
+                    <span class="feishu-update-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        您已配置过此频道
+                    </span>
+                </div>
+                <p class="feishu-update-desc">查看并更新当前账号对应的飞书机器人配置。</p>
+
+                <div class="feishu-update-form">
+                    <div class="feishu-update-form-item">
+                        <label class="feishu-update-form-label">
+                            应用 ID (App ID) <span class="feishu-update-required">*</span>
+                        </label>
+                        <input type="text" class="feishu-update-form-input" placeholder="CLI_XXXXXX" id="feishuUpdateAppId" value="CLI_ad0d9f778c63">
+                        <span class="feishu-update-form-hint">飞书开放平台自建应用 AppID</span>
+                    </div>
+                    <div class="feishu-update-form-item">
+                        <label class="feishu-update-form-label">
+                            应用密钥 (App Secret) <span class="feishu-update-required">*</span>
+                        </label>
+                        <div class="feishu-update-form-input-wrapper">
+                            <input type="password" class="feishu-update-form-input" placeholder="请输入应用密钥" id="feishuUpdateAppSecret" value="••••••••••••••••">
+                            <button class="feishu-update-form-eye" onclick="toggleUpdateSecret()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="feishuUpdateEyeIcon">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="feishu-update-form-hint">环境变量：FEISHU_APP_SECRET</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="feishu-update-footer">
+                <button class="feishu-update-btn" onclick="saveFeishuUpdate()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <polyline points="23 12 15 12 15 17 9 17 9 12 1 12"/>
+                    </svg>
+                    更新并重新连接
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="feishu-toast" id="feishuToast"></div>
+
     <script>
         // Agent 项点击切换
         document.querySelectorAll('.agent-item').forEach(item => {
@@ -5229,7 +5585,7 @@
             '专家': 'agent.html',
             '任务': 'scheduled-tasks.html',
             '知识库': 'knowledge-base.html',
-            '连接': 'channels-ui.html',
+            '频道': 'channels-ui.html',
             '设置': 'settings.html'
         };
         document.querySelectorAll('.nav-item').forEach(item => {
@@ -6667,7 +7023,7 @@
                 const corpId = document.getElementById('wecomCorpId').value.trim();
                 const secret = secretInput.value.trim();
                 if (!corpId || !secret) {
-                    alert('请填写 Corp ID 和 Secret');
+                    alert('请填写 Bot ID 和 Secret');
                     return;
                 }
                 alert('配置验证通过');
@@ -6678,7 +7034,7 @@
                 const corpId = document.getElementById('wecomCorpId').value.trim();
                 const secret = secretInput.value.trim();
                 if (!corpId || !secret) {
-                    alert('请填写 Corp ID 和 Secret');
+                    alert('请填写 Bot ID 和 Secret');
                     return;
                 }
                 showWecomLoading();
@@ -6818,6 +7174,154 @@
                     document.querySelectorAll('.account-agent-dropdown').forEach(d => d.classList.remove('active'));
                 }
             });
+        })();
+
+        // ==================== 配置账号管理 ====================
+
+        // 切换管理模式（显示/隐藏编辑/删除按钮）
+        window.toggleManageMode = function(id) {
+            const account = document.getElementById(id);
+            if (!account) return;
+            const actions = account.querySelector('.account-actions');
+            const agent = account.querySelector('.account-agent');
+            const isEditing = account.classList.contains('editing');
+
+            // 关闭所有其他编辑状态
+            document.querySelectorAll('.configured-account.editing').forEach(el => {
+                if (el.id !== id) {
+                    el.classList.remove('editing');
+                }
+            });
+
+            if (isEditing) {
+                account.classList.remove('editing');
+            } else {
+                account.classList.add('editing');
+            }
+        };
+
+        // 编辑账号 - 打开更新弹窗
+        window.editAccount = function(id) {
+            // 先退出管理模式
+            const account = document.getElementById(id);
+            if (account) {
+                account.classList.remove('editing');
+            }
+            openFeishuUpdateModal();
+        };
+
+        // ==================== Feishu 更新弹窗 ====================
+
+        function openFeishuUpdateModal() {
+            const overlay = document.getElementById('feishuUpdateModal');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeFeishuUpdateModal = function() {
+            const overlay = document.getElementById('feishuUpdateModal');
+            if (!overlay) return;
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        // 点击遮罩层关闭
+        document.addEventListener('click', function(e) {
+            const overlay = document.getElementById('feishuUpdateModal');
+            if (overlay && overlay.classList.contains('active') && e.target === overlay) {
+                closeFeishuUpdateModal();
+            }
+        });
+
+        // ESC 键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFeishuUpdateModal();
+            }
+        });
+
+        // 切换密钥明文/密文
+        window.toggleUpdateSecret = function() {
+            const input = document.getElementById('feishuUpdateAppSecret');
+            const icon = document.getElementById('feishuUpdateEyeIcon');
+            if (!input || !icon) return;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+            } else {
+                input.type = 'password';
+                icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+            }
+        };
+
+        // 保存配置并重新连接
+        window.saveFeishuUpdate = function() {
+            const appId = document.getElementById('feishuUpdateAppId');
+            const appSecret = document.getElementById('feishuUpdateAppSecret');
+
+            if (!appId || !appSecret) return;
+
+            // 基本校验
+            if (!appId.value.trim()) {
+                showFeishuToast('请输入应用 ID (App ID)', 'error');
+                appId.focus();
+                return;
+            }
+            if (!appSecret.value.trim()) {
+                showFeishuToast('请输入应用密钥 (App Secret)', 'error');
+                appSecret.focus();
+                return;
+            }
+
+            // 模拟保存&重连
+            const btn = document.querySelector('.feishu-update-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> 更新中...';
+            btn.disabled = true;
+
+            setTimeout(function() {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+
+                showFeishuToast('配置已更新，重新连接成功！', 'success');
+                closeFeishuUpdateModal();
+
+                // 更新卡片上的账号 ID 显示
+                const accountIdEl = document.querySelector('.account-id');
+                if (accountIdEl) {
+                    const newId = appId.value.trim().toLowerCase();
+                    accountIdEl.textContent = newId;
+                }
+            }, 2000);
+        };
+
+        // 帮助信息
+        window.showUpdateInfo = function() {
+            showFeishuToast('请填写飞书开放平台自建应用的 AppID 与 AppSecret，用于更新机器人连接配置。', 'success');
+        };
+
+        // Toast 通知
+        function showFeishuToast(message, type) {
+            const toast = document.getElementById('feishuToast');
+            if (!toast) return;
+
+            toast.textContent = message;
+            toast.className = 'feishu-toast ' + (type || 'success');
+            toast.classList.add('show');
+
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 添加 spinning animation
+        (function() {
+            const style = document.createElement('style');
+            style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+            document.head.appendChild(style);
         })();
     </script>
 
