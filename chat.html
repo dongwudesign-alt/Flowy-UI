@@ -1208,6 +1208,37 @@
             color: var(--text-secondary);
         }
 
+        /* 置顶 pin 图标 */
+        .agent-pin {
+            position: absolute;
+            top: 10px;
+            right: 60px;
+            width: 14px;
+            height: 14px;
+            display: none;
+            color: #999999;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .agent-item-wrapper.pinned .agent-pin {
+            display: block;
+        }
+
+        /* 置顶菜单项状态 */
+        .more-menu-item.pin-text .pin-label {
+            display: inline;
+        }
+        .more-menu-item.pin-text .unpin-label {
+            display: none;
+        }
+        .more-menu-item.unpin-text .pin-label {
+            display: none;
+        }
+        .more-menu-item.unpin-text .unpin-label {
+            display: inline;
+        }
+
         /* 对话消息区域 */
         .chat-messages {
             display: none;
@@ -1574,7 +1605,7 @@
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M12 19V5M5 12l7-7 7 7"/>
                                         </svg>
-                                        <span>置顶</span>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
                                     </div>
                                     <div class="more-menu-item">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1692,49 +1723,734 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="agent-item">
-                            <div class="agent-avatar" style="background: transparent; padding: 0;">
-                                <img src="agent Avatar/播客配音助手.png" alt="播客配音助手" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item">
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/播客配音助手.png" alt="播客配音助手" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">播客配音助手</div>
+                                    <div class="agent-desc">专业配音、音色丰富、声情并茂</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">播客配音助手</div>
-                                <div class="agent-desc">专业配音、音色丰富、声情并茂</div>
+                            <div class="agent-history">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">用播音腔朗读古诗《春晓》</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">请列出音色参考库供我选择</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 48 48" width="14" height="14">
+                                        <path d="M36.9974 21.7112C36.8434 13.0079 29.7401 6 21 6C12.1634 6 5 13.1634 5 22C5 26.1701 6.59531 29.9676 9.20892 32.8154L8.01043 40.0257L15.125 36.9699C18.2597 38.0122 21.218 38.2728 24 37.7516" stroke="#01C260" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                        <path d="M15.125 20.4667C16.3676 20.4667 17.375 19.4519 17.375 18.2C17.375 16.9482 16.3676 15.9333 15.125 15.9333C13.8824 15.9333 12.875 16.9482 12.875 18.2C12.875 19.4519 13.8824 20.4667 15.125 20.4667Z" fill="#01C260"/>
+                                        <path d="M24.125 20.4667C25.3676 20.4667 26.375 19.4519 26.375 18.2C26.375 16.9482 25.3676 15.9333 24.125 15.9333C22.8824 15.9333 21.875 16.9482 21.875 18.2C21.875 19.4519 22.8824 20.4667 24.125 20.4667Z" fill="#01C260"/>
+                                    </svg>
+                                    <span class="history-item-text">制作一段促销口播试听稿</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="agent-item">
-                            <div class="agent-avatar" style="background: transparent; padding: 0;">
-                                <img src="agent Avatar/办公交付助理.png" alt="办公交付助理" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item">
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/办公交付助理.png" alt="办公交付助理" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">办公交付助理</div>
+                                    <div class="agent-desc">活动策划整理+Word报告+Excel表格</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">办公交付助理</div>
-                                <div class="agent-desc">活动策划整理+Word报告+Excel表格</div>
+                            <div class="agent-history">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">把活动策划整理成执行brief</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">生成配套Word报告+Excel表格</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 48 48" width="14" height="14">
+                                        <path d="M36.9974 21.7112C36.8434 13.0079 29.7401 6 21 6C12.1634 6 5 13.1634 5 22C5 26.1701 6.59531 29.9676 9.20892 32.8154L8.01043 40.0257L15.125 36.9699C18.2597 38.0122 21.218 38.2728 24 37.7516" stroke="#01C260" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                        <path d="M15.125 20.4667C16.3676 20.4667 17.375 19.4519 17.375 18.2C17.375 16.9482 16.3676 15.9333 15.125 15.9333C13.8824 15.9333 12.875 16.9482 12.875 18.2C12.875 19.4519 13.8824 20.4667 15.125 20.4667Z" fill="#01C260"/>
+                                        <path d="M24.125 20.4667C25.3676 20.4667 26.375 19.4519 26.375 18.2C26.375 16.9482 25.3676 15.9333 24.125 15.9333C22.8824 15.9333 21.875 16.9482 21.875 18.2C21.875 19.4519 22.8824 20.4667 24.125 20.4667Z" fill="#01C260"/>
+                                    </svg>
+                                    <span class="history-item-text">整理会议纪要给团队成员</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="agent-item">
-                            <div class="agent-avatar" style="background: transparent; padding: 0;">
-                                <img src="agent Avatar/超能开发官.png" alt="超能开发官" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item">
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/超能开发官.png" alt="超能开发官" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">超能开发官</div>
+                                    <div class="agent-desc">工具开发+代码审查+测试清单</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">超能开发官</div>
-                                <div class="agent-desc">工具开发+代码审查+测试清单</div>
+                            <div class="agent-history">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">做一个文件批量重命名小工具</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">核对交付测试清单给出判断</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 48 48" width="14" height="14">
+                                        <path d="M36.9974 21.7112C36.8434 13.0079 29.7401 6 21 6C12.1634 6 5 13.1634 5 22C5 26.1701 6.59531 29.9676 9.20892 32.8154L8.01043 40.0257L15.125 36.9699C18.2597 38.0122 21.218 38.2728 24 37.7516" stroke="#01C260" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                        <path d="M15.125 20.4667C16.3676 20.4667 17.375 19.4519 17.375 18.2C17.375 16.9482 16.3676 15.9333 15.125 15.9333C13.8824 15.9333 12.875 16.9482 12.875 18.2C12.875 19.4519 13.8824 20.4667 15.125 20.4667Z" fill="#01C260"/>
+                                        <path d="M24.125 20.4667C25.3676 20.4667 26.375 19.4519 26.375 18.2C26.375 16.9482 25.3676 15.9333 24.125 15.9333C22.8824 15.9333 21.875 16.9482 21.875 18.2C21.875 19.4519 22.8824 20.4667 24.125 20.4667Z" fill="#01C260"/>
+                                    </svg>
+                                    <span class="history-item-text">审查代码并提出优化建议</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="agent-item">
-                            <div class="agent-avatar" style="background: transparent; padding: 0;">
-                                <img src="agent Avatar/股票分析助手.png" alt="股票分析助手" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item">
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/股票分析助手.png" alt="股票分析助手" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">股票分析助手</div>
+                                    <div class="agent-desc">自选股复盘+估值研究+财务分析</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">股票分析助手</div>
-                                <div class="agent-desc">自选股复盘+估值研究+财务分析</div>
+                            <div class="agent-history">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">生成周度复盘Markdown简报</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">对300750做四维研究备忘录</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 48 48" width="14" height="14">
+                                        <path d="M36.9974 21.7112C36.8434 13.0079 29.7401 6 21 6C12.1634 6 5 13.1634 5 22C5 26.1701 6.59531 29.9676 9.20892 32.8154L8.01043 40.0257L15.125 36.9699C18.2597 38.0122 21.218 38.2728 24 37.7516" stroke="#01C260" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                        <path d="M15.125 20.4667C16.3676 20.4667 17.375 19.4519 17.375 18.2C17.375 16.9482 16.3676 15.9333 15.125 15.9333C13.8824 15.9333 12.875 16.9482 12.875 18.2C12.875 19.4519 13.8824 20.4667 15.125 20.4667Z" fill="#01C260"/>
+                                        <path d="M24.125 20.4667C25.3676 20.4667 26.375 19.4519 26.375 18.2C26.375 16.9482 25.3676 15.9333 24.125 15.9333C22.8824 15.9333 21.875 16.9482 21.875 18.2C21.875 19.4519 22.8824 20.4667 24.125 20.4667Z" fill="#01C260"/>
+                                    </svg>
+                                    <span class="history-item-text">分析自选股的资金流向数据</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="agent-item">
-                            <div class="agent-avatar" style="background: transparent; padding: 0;">
-                                <img src="agent Avatar/跨境电商操盘助手.png" alt="跨境电商操盘助手" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="agent-item-wrapper">
+                            <div class="agent-item">
+                                <div class="agent-avatar" style="background: transparent; padding: 0;">
+                                    <img src="agent Avatar/跨境电商操盘助手.png" alt="跨境电商操盘助手" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="agent-info">
+                                    <div class="agent-name">跨境电商操盘助手</div>
+                                    <div class="agent-desc">利润测算+竞品对标+亚马逊运营</div>
+                                </div>
+                                <div class="agent-actions">
+                                    <button class="agent-action-btn more-btn" title="更多">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </button>
+                                    <button class="agent-action-btn toggle-btn" title="展开/收起">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="18 15 12 9 6 15"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="more-menu">
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19V5M5 12l7-7 7 7"/>
+                                        </svg>
+                                        <span><span class="pin-label">置顶</span><span class="unpin-label">取消置顶</span></span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                        <span>Agent详情</span>
+                                    </div>
+                                    <div class="more-menu-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span>删除</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="agent-info">
-                                <div class="agent-name">跨境电商操盘助手</div>
-                                <div class="agent-desc">利润测算+竞品对标+亚马逊运营</div>
+                            <div class="agent-history">
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">测算亚马逊手机支架利润</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span class="history-item-text">做竞品对标与盈利测算报告</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <svg viewBox="0 0 48 48" width="14" height="14">
+                                        <path d="M36.9974 21.7112C36.8434 13.0079 29.7401 6 21 6C12.1634 6 5 13.1634 5 22C5 26.1701 6.59531 29.9676 9.20892 32.8154L8.01043 40.0257L15.125 36.9699C18.2597 38.0122 21.218 38.2728 24 37.7516" stroke="#01C260" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                        <path d="M15.125 20.4667C16.3676 20.4667 17.375 19.4519 17.375 18.2C17.375 16.9482 16.3676 15.9333 15.125 15.9333C13.8824 15.9333 12.875 16.9482 12.875 18.2C12.875 19.4519 13.8824 20.4667 15.125 20.4667Z" fill="#01C260"/>
+                                        <path d="M24.125 20.4667C25.3676 20.4667 26.375 19.4519 26.375 18.2C26.375 16.9482 25.3676 15.9333 24.125 15.9333C22.8824 15.9333 21.875 16.9482 21.875 18.2C21.875 19.4519 22.8824 20.4667 24.125 20.4667Z" fill="#01C260"/>
+                                    </svg>
+                                    <span class="history-item-text">优化亚马逊Listing关键词</span>
+                                    <div class="history-item-more" onclick="toggleHistoryItemMenu(event, this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="5" r="1"/>
+                                            <circle cx="12" cy="12" r="1"/>
+                                            <circle cx="12" cy="19" r="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="history-item-menu">
+                                        <div class="history-item-menu-item" onclick="editHistoryItemName(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                            </svg>
+                                            <span>编辑名称</span>
+                                        </div>
+                                        <div class="history-item-menu-item" onclick="deleteHistoryItem(event, this)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"/>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                            </svg>
+                                            <span>删除</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="history-more">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="5" r="1"/>
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="12" cy="19" r="1"/>
+                                    </svg>
+                                    <span>展开更多</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2312,9 +3028,68 @@
             });
         })();
 
-        // Agent 历史记录展开功能
+        // Agent 历史记录展开 + 置顶功能
         (function() {
             const agentWrappers = document.querySelectorAll('.agent-item-wrapper');
+            
+            // 为每个 wrapper 添加 pin 图标（固定在卡片右上角）
+            agentWrappers.forEach(wrapper => {
+                const agentItem = wrapper.querySelector('.agent-item');
+                if (!agentItem || agentItem.querySelector('.agent-pin')) return;
+                const pinIcon = document.createElement('div');
+                pinIcon.className = 'agent-pin';
+                pinIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>';
+                agentItem.appendChild(pinIcon);
+            });
+            
+            // 隐藏 AI 专家的「置顶」菜单项（AI专家永远置顶）
+            const firstWrapper = agentWrappers[0];
+            if (firstWrapper) {
+                const aiPinItem = firstWrapper.querySelector('.more-menu-item .pin-label');
+                if (aiPinItem) {
+                    aiPinItem.closest('.more-menu-item').style.display = 'none';
+                }
+            }
+            
+            // 置顶/取消置顶处理函数
+            function handlePinToggle(wrapper) {
+                const agentList = wrapper.parentElement;
+                const isPinned = wrapper.classList.contains('pinned');
+                const menuItem = wrapper.querySelector('.more-menu-item');
+                const pinLabel = menuItem ? menuItem.querySelector('.pin-label') : null;
+                const menuItemEl = pinLabel ? pinLabel.closest('.more-menu-item') : null;
+                
+                if (isPinned) {
+                    // 取消置顶
+                    wrapper.classList.remove('pinned');
+                    // 移到列表末尾
+                    agentList.appendChild(wrapper);
+                    // 更新菜单文字
+                    if (menuItemEl) {
+                        menuItemEl.classList.remove('unpin-text');
+                        menuItemEl.classList.add('pin-text');
+                    }
+                } else {
+                    // 置顶
+                    wrapper.classList.add('pinned');
+                    // 插入到第一个 wrapper（AI专家）之后，其他已置顶卡片之前
+                    const firstW = agentList.querySelector('.agent-item-wrapper:first-child');
+                    if (firstW && wrapper !== firstW) {
+                        let insertAfter = firstW;
+                        let next = firstW.nextElementSibling;
+                        while (next && next.classList.contains('pinned')) {
+                            insertAfter = next;
+                            next = next.nextElementSibling;
+                        }
+                        insertAfter.after(wrapper);
+                    }
+                    // 更新菜单文字
+                    if (menuItemEl) {
+                        menuItemEl.classList.remove('pin-text');
+                        menuItemEl.classList.add('unpin-text');
+                    }
+                }
+            }
             
             agentWrappers.forEach(wrapper => {
                 const toggleBtn = wrapper.querySelector('.toggle-btn');
@@ -2339,22 +3114,41 @@
                     });
                 }
                 
-                // 点击卡片整个区域展开/收起
+                // 点击卡片整个区域展开/收起（手风琴效果）
                 const agentItem = wrapper.querySelector('.agent-item');
                 if (agentItem && history) {
                     agentItem.addEventListener('click', function(e) {
-                        history.classList.toggle('expanded');
+                        // 如果点击的是更多菜单内部，不处理
+                        if (e.target.closest('.more-menu')) return;
                         
-                        // 同步更新箭头图标
-                        if (toggleBtn) {
-                            const svg = toggleBtn.querySelector('svg');
-                            if (svg) {
-                                if (history.classList.contains('expanded')) {
-                                    svg.style.transform = 'rotate(180deg)';
-                                } else {
-                                    svg.style.transform = 'rotate(0deg)';
+                        // 判断当前是否已展开
+                        const wasExpanded = history.classList.contains('expanded');
+                        
+                        // 关闭所有其他历史记录
+                        document.querySelectorAll('.agent-item-wrapper').forEach(w => {
+                            const h = w.querySelector('.agent-history');
+                            const btn = w.querySelector('.toggle-btn');
+                            if (h) {
+                                h.classList.remove('expanded');
+                                if (btn) {
+                                    const svg = btn.querySelector('svg');
+                                    if (svg) {
+                                        svg.style.transform = 'rotate(0deg)';
+                                        svg.style.transition = 'transform 0.2s';
+                                    }
                                 }
-                                svg.style.transition = 'transform 0.2s';
+                            }
+                        });
+                        
+                        // 如果之前是收起状态，则展开当前（实现切换）
+                        if (!wasExpanded) {
+                            history.classList.add('expanded');
+                            if (toggleBtn) {
+                                const svg = toggleBtn.querySelector('svg');
+                                if (svg) {
+                                    svg.style.transform = 'rotate(180deg)';
+                                    svg.style.transition = 'transform 0.2s';
+                                }
                             }
                         }
                     });
@@ -2377,8 +3171,17 @@
                     moreMenu.querySelectorAll('.more-menu-item').forEach(item => {
                         item.addEventListener('click', function(e) {
                             e.stopPropagation();
-                            const text = this.querySelector('span').textContent;
-                            console.log('点击了：' + text);
+                            
+                            // 检查是否为置顶/取消置顶操作
+                            const pinLabel = this.querySelector('.pin-label');
+                            const unpinLabel = this.querySelector('.unpin-label');
+                            if (pinLabel || unpinLabel) {
+                                handlePinToggle(wrapper);
+                            } else {
+                                const text = this.querySelector('span').textContent.trim();
+                                console.log('点击了：' + text);
+                            }
+                            
                             moreMenu.classList.remove('show');
                         });
                     });
@@ -2634,6 +3437,39 @@
                 menu.classList.remove('show');
             });
         });
+
+        // 为所有历史记录项菜单添加「悬浮窗」按钮
+        (function() {
+            document.querySelectorAll('.history-item-menu').forEach(menu => {
+                // 避免重复添加
+                if (menu.querySelector('.float-window-item')) return;
+
+                const floatItem = document.createElement('div');
+                floatItem.className = 'history-item-menu-item float-window-item';
+                floatItem.setAttribute('onclick', 'openHistoryFloatingWindow(event, this)');
+                floatItem.innerHTML =
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                        '<rect x="3" y="3" width="18" height="18" rx="2"/>' +
+                        '<path d="M3 9h18"/>' +
+                    '</svg>' +
+                    '<span>悬浮窗</span>';
+
+                // 插入在「编辑名称」之后、「删除」之前
+                const editItem = menu.querySelector('.history-item-menu-item:first-child');
+                if (editItem && editItem.nextElementSibling) {
+                    menu.insertBefore(floatItem, editItem.nextElementSibling);
+                }
+            });
+        })();
+
+        // 悬浮窗功能（占位，后续可扩展）
+        function openHistoryFloatingWindow(event, item) {
+            event.stopPropagation();
+            item.closest('.history-item-menu').classList.remove('show');
+            const historyItem = item.closest('.history-item');
+            const text = historyItem.querySelector('.history-item-text').textContent;
+            console.log('打开悬浮窗：' + text);
+        }
     </script>
 </body>
 </html>
